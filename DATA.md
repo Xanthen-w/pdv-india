@@ -1,0 +1,29 @@
+# Data
+
+Raw files live in `data/raw` and are never committed. Rebuild with `uv run python -m pdv_india.build`.
+
+| Data | Folder in `data/raw` | From | Notes |
+|---|---|---|---|
+| Nifty, Bank Nifty daily | `nifty_daily`, `banknifty_daily` | NSE website, 3 Dec 2026 | 2015 and 2026 |
+| India VIX daily | `indiavix_daily` | NSE website, 3 Dec 2026 | 2015, 2021 and 2026 |
+| Older daily set | `kaggle_daily_2000_2024` | Kaggle, sudalairajkumar/nifty-indices-dataset | Nifty to 2 Jan 2024; Bank Nifty and VIX to 7 Jul 2021. License: CC BY-SA 4.0 |
+| Daily and minute set | `kaggle_index_minute_2015_2026` | Kaggle, debashis74017/nifty-50-minute-data | Daily to 19 May 2026; minute 9 Jan 2015 to 15 May 2026. License: CC0 (public domain) |
+| Stock minute prices | `minute_2026_nifty500` | User's senior | Not used in the main plan. Origin and permission to be recorded |
+
+## Rules for the daily table
+1. For each day use NSE, then the older Kaggle set, then the newer one. NSE agreed with the older set in 2015, where the two sets differed.
+2. Drop rows with a zero price. NSE and the older set have zeros for India VIX on 12 Feb and 30 Mar 2021 and repeat the previous close. We use the newer set there; its closes (22.04, 20.49) agree with the next day's opening values.
+3. For Nifty and Bank Nifty, a row with open = high = low = close is treated as close only. This covers Bank Nifty before mid-2005 and early Nifty.
+4. Nifty's dates are the trading calendar.
+5. `nifty_2025dec_2026dec.csv` is used only as a test.
+
+## Licenses
+Read from the Kaggle pages by the user on 3 Dec 2026.
+- **Nifty Indices Dataset** by sudalairajkumar, [Kaggle](https://www.kaggle.com/datasets/sudalairajkumar/nifty-indices-dataset), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We cleaned it and combined it with other sources. Credit it in the README and report. Any shared dataset built from it must use the same or a compatible license.
+- **NSE - Nifty 50 Index Minute data (2015 to 2026)** by debashis74017, [Kaggle](https://www.kaggle.com/datasets/debashis74017/nifty-50-minute-data), CC0. No credit is required, but we give it.
+- The prices originate from NSE, whose own terms may also apply. We do not share raw or processed data.
+
+## Known limits
+- India VIX starts on 2 Mar 2009. NSE's website had nothing for Mar 2008 to Mar 2010, so the earliest part is unchecked. We repeat the VIX test from July 2010.
+- India VIX on 22 Aug 2013 has a low above its close. Only the close is used.
+- A closing auction sets the Nifty close from 3 Aug 2026, after the main sample ends on 31 Jul 2026.
