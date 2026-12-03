@@ -8,6 +8,8 @@ Raw files live in `data/raw` and are never committed. Rebuild with `uv run pytho
 | India VIX daily | `indiavix_daily` | NSE website, 3 Dec 2026 | 2015, 2021 and 2026 |
 | Older daily set | `kaggle_daily_2000_2024` | Kaggle, sudalairajkumar/nifty-indices-dataset | Nifty to 2 Jan 2024; Bank Nifty and VIX to 7 Jul 2021. License: CC BY-SA 4.0 |
 | Daily and minute set | `kaggle_index_minute_2015_2026` | Kaggle, debashis74017/nifty-50-minute-data | Daily to 19 May 2026; minute 9 Jan 2015 to 15 May 2026. License: CC0 (public domain) |
+| S&P 500 daily close | `us/sp500_index.csv.gz` | skfolio 1.15.10 Python package | 2 Jan 1990 to 28 Dec 2022. Package license BSD-3 (copy in `us`). Used only for the US check |
+| US VIX daily | `us/vix_history.pdf`, `us/vix_history.csv` | Cboe website, 4 Dec 2026 | The user saved Cboe's `VIX_History.csv` page as a PDF (142 pages). The CSV is all 9,329 rows read from it, 2 Jan 1990 to 2 Dec 2026. Used only for the US check |
 | Stock minute prices | `minute_2026_nifty500` | User's senior | Not used in the main plan. Origin and permission to be recorded |
 
 ## Rules for the daily table
