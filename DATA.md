@@ -19,6 +19,11 @@ Raw files live in `data/raw` and are never committed. Rebuild with `uv run pytho
 4. Nifty's dates are the trading calendar.
 5. `nifty_2025dec_2026dec.csv` is used only as a test.
 
+## Rules for realized volatility
+1. A 5-minute day must start at 9:15, end at 15:29 and have at least 320 one-minute rows. Otherwise we use the daily range.
+2. The overnight move on a 5-minute day runs from the last traded minute of the day before to the 9:15 open. NSE's official close is an average of the last 30 minutes, so it is used only where there are no minutes.
+3. Range and 5-minute levels are close but not the same, so each row says which one it uses. We do not rescale them.
+
 ## Licenses
 Read from the Kaggle pages by the user on 3 Dec 2026.
 - **Nifty Indices Dataset** by sudalairajkumar, [Kaggle](https://www.kaggle.com/datasets/sudalairajkumar/nifty-indices-dataset), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We cleaned it and combined it with other sources. Credit it in the README and report. Any shared dataset built from it must use the same or a compatible license.

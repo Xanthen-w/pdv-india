@@ -27,3 +27,14 @@
 - Negative result: "same as yesterday" scores 0.9281 on the test dates, better than the model's 0.8625. The model never sees past VIX.
 - Extra run, not used: training from 2004 instead of 2000 gives test R2 0.8752. We keep 2000, as the paper states.
 - Tests: 23 passed. This replaces the "not done yet" line above.
+
+## 4 Dec 2026: realized volatility
+- Built `realized.parquet` for Nifty and Bank Nifty. Total variance = squared overnight move + variance while open.
+- 5-minute days: 2,792 each, 9 Jan 2015 to 14 May 2026. 17 odd days in that span and every day from 15 May 2026 use daily ranges (Garman-Klass).
+- Average yearly volatility on 5-minute days. Nifty: 5-minute 16.09%, range 16.31%, close-to-close 16.30%. Bank Nifty: 21.58%, 22.04%, 21.74%.
+- Range variance / 5-minute variance: Nifty 1.028, Bank Nifty 1.043. By year, 0.98 to 1.11 and 0.98 to 1.17. Correlation of volatilities 0.968 and 0.958.
+- Overnight share of variance: Nifty 0.404, Bank Nifty 0.349. In 2026 it is 0.611 for Nifty.
+- Highest Nifty days: 13 Mar 2020 (179% yearly), 23 Mar 2020 (163%), 19 Mar 2020 (125%).
+- India VIX was above the volatility of the next 21 days on 85.4% of days from 2015 (average 16.62 against 14.07). Descriptive only.
+- A separate recalculation of 5-minute variance on 4 days matched exactly.
+- Tests: 32 passed.
