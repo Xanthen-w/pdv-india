@@ -1,0 +1,97 @@
+date,event,known_from,known_until,source
+2014-05-16,election,2014-05-16,,Wikipedia election page
+2015-01-15,rbi_surprise,2015-01-15,,Intermeeting cut
+2015-02-03,rbi,2014-12-02,,RBI bulletins and statements
+2015-02-28,budget,2015-01-29,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2015-03-04,rbi_surprise,2015-03-04,,Intermeeting cut
+2015-04-07,rbi,2015-02-03,,RBI bulletins and statements
+2015-06-02,rbi,2015-04-07,,RBI bulletins and statements
+2015-08-04,rbi,2015-06-02,,RBI bulletins and statements
+2015-09-29,rbi,2015-08-04,,RBI bulletins and statements
+2015-12-01,rbi,2015-09-29,,RBI bulletins and statements
+2016-02-02,rbi,2015-12-01,,RBI statements
+2016-02-29,budget,2016-01-30,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2016-04-05,rbi,2016-02-02,,RBI statements
+2016-06-07,rbi,2016-04-05,,RBI statements
+2016-08-09,rbi,2016-06-07,,RBI statements
+2016-10-04,rbi,2016-08-09,,RBI statements
+2016-12-07,rbi,2016-10-04,,RBI statements
+2017-02-01,budget,2017-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2017-02-08,rbi,2016-12-07,,prid=39913 (2017-18 schedule)
+2017-04-06,rbi,2017-02-08,,prid=39913 (2017-18 schedule)
+2017-06-07,rbi,2017-04-06,,prid=39913 (2017-18 schedule)
+2017-08-02,rbi,2017-06-07,,prid=39913 (2017-18 schedule)
+2017-10-04,rbi,2017-08-02,,prid=39913 (2017-18 schedule)
+2017-12-06,rbi,2017-10-04,,prid=39913 (2017-18 schedule)
+2018-02-01,budget,2018-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2018-02-07,rbi,2017-12-06,,prid=43436; PR3015 16 May 2018
+2018-04-05,rbi,2018-02-07,,prid=43436; PR3015 16 May 2018
+2018-06-06,rbi,2018-04-05,,prid=43436; PR3015 16 May 2018
+2018-08-01,rbi,2018-06-06,,prid=43436; PR3015 16 May 2018
+2018-10-05,rbi,2018-08-01,,prid=43436; PR3015 16 May 2018
+2018-12-05,rbi,2018-10-05,,prid=43436; PR3015 16 May 2018
+2019-02-01,budget,2019-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2019-02-07,rbi,2018-12-05,,prid=46626
+2019-04-04,rbi,2019-02-07,,prid=46626
+2019-05-23,election,2019-05-23,,Wikipedia election page
+2019-06-06,rbi,2019-04-04,,prid=46626
+2019-07-05,budget,2019-05-31,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2019-08-07,rbi,2019-06-06,,prid=46626
+2019-10-04,rbi,2019-08-07,,prid=46626
+2019-12-05,rbi,2019-10-04,,prid=46626
+2020-02-01,budget,2020-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2020-02-06,rbi,2019-12-05,,prid=49700; prid=50426
+2020-03-27,rbi_surprise,2020-03-27,,Meeting brought forward
+2020-04-03,rbi,2020-02-06,2020-03-27,"planned meeting, brought forward"
+2020-05-22,rbi_surprise,2020-05-22,,Meeting brought forward
+2020-06-05,rbi,2020-04-20,2020-05-22,"planned meeting, brought forward; prid=49700"
+2020-08-06,rbi,2020-04-20,,prid=49700; prid=50426
+2020-10-01,rbi,2020-04-20,2020-09-28,"planned meeting, postponed; prid=50426"
+2020-10-09,rbi,2020-10-06,,prid=49700; prid=50426
+2020-12-04,rbi,2020-04-20,,prid=49700; prid=50426
+2021-02-01,budget,2021-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2021-02-05,rbi,2020-04-20,,prid=51350
+2021-04-07,rbi,2021-02-05,,prid=51350
+2021-06-04,rbi,2021-04-07,,prid=51350
+2021-08-06,rbi,2021-06-04,,prid=51350
+2021-10-08,rbi,2021-08-06,,prid=51350
+2021-12-08,rbi,2021-10-08,,prid=51350
+2022-02-01,budget,2022-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2022-02-09,rbi,2021-12-08,2022-02-06,"planned date, moved; prid=53228"
+2022-02-10,rbi,2022-02-06,,prid=53486; prid=53228; prid=54069
+2022-04-08,rbi,2022-02-10,,prid=53486; prid=53228; prid=54069
+2022-05-04,rbi_surprise,2022-05-04,,Off-cycle meeting
+2022-06-08,rbi,2022-04-08,,prid=53486; prid=53228; prid=54069
+2022-08-04,rbi,2022-06-08,2022-07-21,"planned date, moved; prid=54069"
+2022-08-05,rbi,2022-07-21,,prid=53486; prid=53228; prid=54069
+2022-09-30,rbi,2022-08-05,,prid=53486; prid=53228; prid=54069
+2022-12-07,rbi,2022-09-30,,prid=53486; prid=53228; prid=54069
+2023-02-01,budget,2023-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2023-02-08,rbi,2022-12-07,,prid=55410
+2023-04-06,rbi,2023-02-08,,prid=55410
+2023-06-08,rbi,2023-04-06,,prid=55410
+2023-08-10,rbi,2023-06-08,,prid=55410
+2023-10-06,rbi,2023-08-10,,prid=55410
+2023-12-08,rbi,2023-10-06,,prid=55410
+2024-02-01,budget,2024-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2024-02-08,rbi,2023-12-08,,prid=57580
+2024-04-05,rbi,2024-02-08,,prid=57580
+2024-06-04,election,2024-06-04,,Wikipedia election page
+2024-06-07,rbi,2024-04-05,,prid=57580
+2024-07-23,budget,2024-07-06,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2024-08-08,rbi,2024-06-07,,prid=57580
+2024-10-09,rbi,2024-08-08,,prid=57580
+2024-12-06,rbi,2024-10-09,,prid=57580
+2025-02-01,budget,2025-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2025-02-07,rbi,2024-12-06,,prid=60062; PR 2025-26/497
+2025-04-09,rbi,2025-02-07,,prid=60062; PR 2025-26/497
+2025-06-06,rbi,2025-04-09,,prid=60062; PR 2025-26/497
+2025-08-06,rbi,2025-06-06,,prid=60062; PR 2025-26/497
+2025-08-07,rbi,2025-04-09,2025-06-06,"planned date, moved; PR 2025-26/497"
+2025-10-01,rbi,2025-08-06,,prid=60062; PR 2025-26/497
+2025-12-05,rbi,2025-10-01,,prid=60062; PR 2025-26/497
+2026-02-01,budget,2026-01-02,,"ICICI Direct budget history; PIB/Parliament for 2024-07-23; Wikipedia for 2025, 2026"
+2026-02-06,rbi,2025-12-05,,prid=62422; prid=60062
+2026-04-08,rbi,2026-02-06,,prid=62422; prid=60062
+2026-06-05,rbi,2026-04-08,,prid=62422; prid=60062
+2026-08-05,rbi,2026-06-05,,prid=62422; prid=60062

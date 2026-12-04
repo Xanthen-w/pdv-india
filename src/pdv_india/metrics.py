@@ -40,3 +40,11 @@ def diebold_mariano(loss_a, loss_b, lags: int, h: int = 1) -> tuple[float, float
     stat = d.mean() / np.sqrt(newey_west_variance(d, lags))
     stat *= np.sqrt((n + 1 - 2 * h + h * (h - 1) / n) / n)  # small-sample correction
     return float(stat), float(2 * stats.t.sf(abs(stat), n - 1))
+
+
+def clark_west(y, pred_small, pred_large, lags: int) -> tuple[float, float]:
+    """One-sided test that the larger model adds something. Small p means it does."""
+    y, a, b = map(np.asarray, (y, pred_small, pred_large))
+    f = (y - a) ** 2 - ((y - b) ** 2 - (a - b) ** 2)
+    stat = f.mean() / np.sqrt(newey_west_variance(f, lags))
+    return float(stat), float(stats.norm.sf(stat))

@@ -64,3 +64,32 @@ Test 1 Jan 2019 to 31 Jul 2026, monthly refits. R2 is against the test average.
 - Look-ahead: scrambling all prices after 15 Mar 2019 changed no earlier forecast, for all five models.
 - Many tests were run, so a single p-value near 0.05 is weak evidence.
 - Tests: 40 passed.
+
+## 4 Dec 2026: Stage 2 on India
+Rules: `docs/stage2_rules.md`, written before scoring. Scores: `reports/tables/stage2_scores.csv`, `stage2_event_days.csv`, `stage2_break.csv`. Run: `uv run python -m pdv_india.stage2` (about 2.5 minutes). Event dates: `reference/events.csv`.
+Test 1 Jan 2019 to 31 Jul 2026. All models trained from 9 Jan 2015. R2 against the test average.
+
+| Target | PDV | + gap | + events | + both | HAR | Same as yesterday |
+|---|---|---|---|---|---|---|
+| India VIX | 0.798 | 0.806 | 0.796 | 0.805 | 0.752 | 0.971 |
+| Nifty 1 day | 0.495 | 0.502 | 0.496 | 0.504 | 0.448 | 0.295 |
+| Nifty 5 days | 0.485 | 0.493 | 0.485 | 0.496 | 0.450 | 0.471 |
+| Nifty 21 days | 0.270 | 0.237 | 0.269 | 0.239 | 0.235 | 0.004 |
+| Bank Nifty 1 day | 0.556 | 0.564 | 0.559 | 0.568 | 0.539 | 0.420 |
+| Bank Nifty 5 days | 0.562 | 0.565 | 0.563 | 0.570 | 0.561 | 0.603 |
+| Bank Nifty 21 days | 0.367 | 0.331 | 0.364 | 0.331 | 0.361 | 0.190 |
+
+- Our bar (Clark-West p below 0.00238, and R2 rises) is met by PDV + both in 4 of 21 comparisons: Nifty 1d (0.0006) and 5d (0.0017), Bank Nifty 1d (0.0001) and 5d (0.0003). Neither addition meets it alone in the main test. Without COVID the same four pass, and so do PDV + events for Nifty 1d (0.0016) and Bank Nifty 1d (0.0010).
+- Negative: no Diebold-Mariano p-value on squared error is below 0.05 in the main test. On QLIKE, PDV + gap (0.035) and PDV + both (0.018) are better than PDV for Bank Nifty 1d. These are not corrected for the number of tests.
+- Negative: at 21 days the gap inputs lower R2 (Nifty 0.270 to 0.237, Bank Nifty 0.367 to 0.331). For VIX no addition meets the bar, events lower R2, and all three are worse on QLIKE.
+- Check made after seeing the results: leaving out windows that contain a Budget day, PDV + both still has higher R2 than PDV for the four, but none meets the bar (smallest p 0.0036). PDV + events is then worse than PDV in all four.
+- Event days, average log(actual / PDV forecast), 1-day: Budget +0.55 Nifty and +0.58 Bank Nifty (10 days), ordinary days -0.06 and -0.05. Scheduled RBI -0.08 and +0.04 (43 days), monthly expiry -0.07 and -0.08, weekly expiry -0.07 and -0.03: no clear effect. Election result days +1.02 and +0.87 (2 days only, description). Surprise RBI +0.12 and +0.30 (3 days).
+- SEBI break, 20 Nov 2024, 20 months each side. Wald p below 0.05 for all five targets: VIX 1e-8, Nifty 1d 0.0008, 5d 8e-7, Bank Nifty 1d 0.021, 5d 0.0002. Share of the 78 fake dates with a larger statistic: 0.05, 0.01, 0.06, 0.12, 0.09. Among the 34 that avoid COVID: 0.12, 0.00, 0.15, 0.06, 0.09. Average log level change -0.014 to +0.014, so the level did not move. The weight on past variance rose (VIX 0.34 to 0.88).
+- Check made after seeing the results: without 15 May to 20 Jun 2024 the weight on past variance for VIX goes 0.57 to 0.88, and the Wald statistic falls from 39.8 to 15.0. Bank Nifty 1d then has p 0.139. So part of the change comes from the 2024 election weeks.
+- So: some change is visible and it is clearest for Nifty 1 day. It is not shown to be caused by SEBI. The fake dates overlap.
+- Look-ahead: scrambling all prices after 14 Jun 2019 changed no earlier forecast (Nifty 5d).
+- Plain PDV matches Stage 1 exactly for the six volatility targets. VIX differs (0.798 against 0.813) because training starts in 2015 here.
+- Event dates. RBI dates come from RBI press releases and schedules, with rate-history tables and news for some. Budget dates come from ICICI Direct, PIB and Wikipedia; the official Budget site refused. Bank Nifty's Wednesday expiry (Mar to Dec 2024) and Thursday (from Jan 2025) come from broker notices. The first Nifty (14 Feb 2019) and Bank Nifty (2 Jun 2016) weekly expiry dates are not confirmed, nor are the two July Budget announcement dates. To be checked against the option files.
+- Assumption: each scheduled RBI date is treated as known from the previous scheduled statement, unless a schedule or a change notice gives another day.
+- Many tests were run, so single p-values near 0.05 are weak evidence.
+- Tests: 48 passed.

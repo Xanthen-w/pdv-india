@@ -1,0 +1,15 @@
+index,event,days,avg_log_error,se
+nifty,rbi,43,-0.0756334,0.0452082
+nifty,rbi_surprise,3,0.115483,0.225879
+nifty,budget,10,0.552764,0.0863001
+nifty,election,2,1.02176,0.308702
+nifty,monthly expiry,91,-0.0717741,0.0339984
+nifty,weekly expiry,300,-0.0711778,0.019951
+nifty,no event,1444,-0.0597592,0.00879211
+banknifty,rbi,43,0.0364503,0.049381
+banknifty,rbi_surprise,3,0.296152,0.208477
+banknifty,budget,10,0.579642,0.0698722
+banknifty,election,2,0.869445,0.297393
+banknifty,monthly expiry,91,-0.0759978,0.0336036
+banknifty,weekly expiry,237,-0.0329047,0.0204851
+banknifty,no event,1505,-0.0456126,0.00832805
