@@ -130,3 +130,10 @@ Residual e = log(VIX / Stage 1 walk-forward PDV forecast), 1 Jan 2019 to 31 Jul 
 - March 2020: weekly implied volatility reached 126% (24 Mar) while VIX was 84%.
 - The call and put implied volatilities are equal at the strike used for the forward. That follows from the method and is not a check.
 - Tests: 91 passed.
+
+## 4 Dec 2026: costs and lot sizes (no trade results)
+- `reference/costs.csv`: STT, NSE charges, SEBI fee, stamp duty, GST and brokerage, each with dates and a source. `reference/lot_sizes.csv`: Nifty lot by first expiry, weekly and monthly separately. `costs.py` reads both.
+- Confirmed from NSE circulars or broker notices quoting them: all STT rates, NSE charges from 1 Apr 2023, every lot-size change.
+- Assumed, not confirmed: NSE charges from Jan 2020 to Mar 2023 (0.053% options, 0.002% futures, the rate shown before Apr 2023); SEBI fee Rs 10 per crore throughout; the 1 Jul 2020 uniform stamp duty also used for Jan to Jun 2020; Rs 20 brokerage per order with one lot per order. Each is far smaller than STT or the spread.
+- Example, one unit, sell a straddle at 2 x 100 points and buy it back at 2 x 60, four orders, no spread or hedge: 1.56 points in Jun 2020 (lot 75), 4.09 in Jun 2024 (lot 25), 1.60 in Jun 2025 (lot 75), 1.89 in Jun 2026 (lot 65). That is 0.8% to 2.0% of the 200 points collected. Brokerage is most of it: Rs 80 spread over the lot, 3.2 points when the lot was 25.
+- Tests: 109 passed.

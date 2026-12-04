@@ -1,0 +1,8 @@
+first_expiry,contracts,lot,source
+2015-11-26,all,75,"Lot of 75 in force on 1 Jan 2020 (NSE circular FAOP47854 lists 75 as the present lot)"
+2021-07-29,all,50,"NSE circular FAOP47854 (31 Mar 2021): July 2021 monthly and August 2021 weekly onwards"
+2024-05-02,all,25,"Zerodha bulletin 375282; Business Standard 2 Apr 2024: first weekly 2 May, first monthly 30 May 2024"
+2025-01-02,weekly,75,"Kotak (NSE circular of 18 Oct 2024): last weekly at 25 on 19 Dec 2024, first at 75 on 2 Jan 2025"
+2025-02-27,monthly,75,"Kotak: last monthly at 25 on 30 Jan 2025, first at 75 on 27 Feb 2025"
+2026-01-06,weekly,65,"Zerodha bulletin 429705; Kotak: last weekly at 75 on 23 Dec 2025, first at 65 on 6 Jan 2026"
+2026-01-27,monthly,65,"Kotak: last monthly at 75 on 30 Dec 2025, first at 65 on 27 Jan 2026"
