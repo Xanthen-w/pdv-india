@@ -38,3 +38,29 @@
 - India VIX was above the volatility of the next 21 days on 85.4% of days from 2015 (average 16.62 against 14.07). Descriptive only.
 - A separate recalculation of 5-minute variance on 4 days matched exactly.
 - Tests: 32 passed.
+
+## 4 Dec 2026: Stage 1 on India
+Rules: `docs/stage1_rules.md`, written before scoring. All scores: `reports/tables/stage1_scores.csv`. Run: `uv run python -m pdv_india.stage1` (about 9 minutes).
+Test 1 Jan 2019 to 31 Jul 2026, monthly refits. R2 is against the test average.
+
+| Target | PDV | HAR | GARCH | Same as yesterday |
+|---|---|---|---|---|
+| India VIX, same day | 0.813 | 0.754 | 0.736 | 0.971 |
+| Nifty 1 day | 0.495 | 0.448 | 0.368 | 0.295 |
+| Nifty 5 days | 0.485 | 0.450 | 0.401 | 0.471 |
+| Nifty 21 days | 0.270 | 0.235 | 0.120 | 0.004 |
+| Bank Nifty 1 day | 0.556 | 0.539 | 0.434 | 0.420 |
+| Bank Nifty 5 days | 0.562 | 0.561 | 0.476 | 0.603 |
+| Bank Nifty 21 days | 0.367 | 0.361 | 0.228 | 0.190 |
+
+- PDV against HAR, main test: no p-value is below 0.05 (VIX 0.093 on squared error).
+- Negative: on QLIKE, HAR is better than PDV for Nifty 5d and Bank Nifty 1d, 5d and 21d, and GARCH is better at Nifty 5d and 21d and Bank Nifty 5d and 21d. None of these is significant.
+- Negative: without 20 Feb to 30 Jun 2020, R2 falls (VIX 0.603, Nifty 1d 0.280, 21d 0.112). HAR is ahead of PDV for Nifty 21d and Bank Nifty 21d.
+- Negative: without the overnight move, HAR is ahead of PDV on R2 for Nifty 5d and 21d and all three Bank Nifty horizons. GARCH is not a fair rival in that check, because it forecasts whole-day moves.
+- VIX, training from Jul 2010: PDV 0.820 (main 0.813). VIX tested from 2015: PDV 0.806, and it beats HAR and GARCH (p below 0.005 on both losses).
+- Range-based, training from 2006: PDV is ahead of HAR on R2 in all six cases; p below 0.05 for Nifty 5d and 21d on squared error.
+- PDV predicts VIX 0.56 points too high on average. No forecast hit the 1% floor.
+- Fitted numbers: beta1 is negative and beta2 is between 0 and 1 in every fit checked. For realized volatility alpha1 sits at our search limit of 12 in most fits, so the trend memory is close to a plain exponential. Moving the limit from 10 to 60 changes the training error by less than 0.06% in the three fits tried. For VIX alpha1 is 0.33 to 0.47, lower than in the US (1.13).
+- Look-ahead: scrambling all prices after 15 Mar 2019 changed no earlier forecast, for all five models.
+- Many tests were run, so a single p-value near 0.05 is weak evidence.
+- Tests: 40 passed.

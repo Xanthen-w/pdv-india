@@ -1,5 +1,6 @@
-"""Forecast scores."""
+"""Forecast scores and the Diebold-Mariano test."""
 import numpy as np
+from scipy import stats
 
 
 def rmse(y, pred) -> float:
@@ -9,3 +10,33 @@ def rmse(y, pred) -> float:
 def r2(y, pred) -> float:
     y, pred = np.asarray(y), np.asarray(pred)
     return float(1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum())
+
+
+def r2_vs(y, pred, benchmark) -> float:
+    """R2 against another forecast, such as the training average."""
+    y, pred, benchmark = map(np.asarray, (y, pred, benchmark))
+    return float(1 - ((y - pred) ** 2).sum() / ((y - benchmark) ** 2).sum())
+
+
+def qlike_loss(var, pred_var) -> np.ndarray:
+    ratio = np.asarray(var) / np.asarray(pred_var)
+    return ratio - np.log(ratio) - 1
+
+
+def newey_west_variance(d: np.ndarray, lags: int) -> float:
+    """Variance of the average of d, allowing for overlap between days."""
+    d = np.asarray(d) - np.mean(d)
+    n = len(d)
+    total = d @ d / n
+    for k in range(1, min(lags, n - 1) + 1):
+        total += 2 * (1 - k / (lags + 1)) * (d[k:] @ d[:-k]) / n
+    return total / n
+
+
+def diebold_mariano(loss_a, loss_b, lags: int, h: int = 1) -> tuple[float, float]:
+    """t-statistic and two-sided p-value. Negative means model a had lower loss."""
+    d = np.asarray(loss_a) - np.asarray(loss_b)
+    n = len(d)
+    stat = d.mean() / np.sqrt(newey_west_variance(d, lags))
+    stat *= np.sqrt((n + 1 - 2 * h + h * (h - 1) / n) / n)  # small-sample correction
+    return float(stat), float(2 * stats.t.sf(abs(stat), n - 1))
