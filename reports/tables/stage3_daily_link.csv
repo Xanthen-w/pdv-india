@@ -1,0 +1,4 @@
+sample,days,corr,corr_plain_return
+India training 2009-2018,2436,-0.0407606,-0.0986822
+India test 2019-Jul 2026 (walk-forward),1879,0.0320529,0.0453619
+US training 2000-2018 (paper: 0.005),4778,0.019447,-0.00235653

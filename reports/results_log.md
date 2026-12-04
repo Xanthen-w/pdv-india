@@ -93,3 +93,21 @@ Test 1 Jan 2019 to 31 Jul 2026. All models trained from 9 Jan 2015. R2 against t
 - Assumption: each scheduled RBI date is treated as known from the previous scheduled statement, unless a schedule or a change notice gives another day.
 - Many tests were run, so single p-values near 0.05 are weak evidence.
 - Tests: 48 passed.
+
+## 4 Dec 2026: Stage 3, India VIX residual
+Rules: `docs/stage3_rules.md`, written before any Stage 3 number was seen. Tables: `reports/tables/stage3_*.csv`. Run: `uv run python -m pdv_india.stage3` (seconds; needs Stage 1 forecasts).
+Residual e = log(VIX / Stage 1 walk-forward PDV forecast), 1 Jan 2019 to 31 Jul 2026, 1,880 days.
+
+- Behaviour: average -0.042, spread 0.149, above zero on 31% of days. Average by year from -0.124 (2023) to +0.004 (2024). One-day memory 0.946, half-life 12.6 trading days, memory after 21 days 0.16. So it fades within about a month.
+- Daily link with returns (paper Figure 5.1, US 0.005): India training 2009-2018 -0.041, India test +0.032, our US training fit +0.019. All close to zero: the residual moves for its own reasons.
+- Fair test, Nifty 21 days: log(future vol) = a + b log(forecast) + c e. b 0.86, c 0.81 (95% range 0.45 to 1.17). c = 0: p below 0.0001. c = 1: p 0.31. c = b: p 0.82.
+- With the PDV volatility forecast as a control: c 0.78 (0.43 to 1.13), p below 0.0001.
+- Without COVID: c 0.73 (p 0.0001), with control 0.72. One row a month (91 rows): c 0.89 (p 0.002), with control 0.80 (p 0.002).
+- 5 days: c 0.85, with control 0.81, both p below 0.0001; c = 1 not rejected (p 0.33). 1 day: c 0.71; c = 1 rejected (p 0.011), with control p 0.0006. One row a month at 1 day: p 0.06, not significant.
+- Circular version, log(VIX / future vol) on e: slope 0.18 (s.e. 0.18) at 21 days. Equal to 1 - c, as expected.
+- Out of sample from Jan 2021 (fitted on rows from Jan 2019). R2, A (PDV forecast) / B (A + residual) / C (VIX only): 21 days 0.060 / 0.196 / 0.359; 5 days 0.288 / 0.385 / 0.364; 1 day 0.291 / 0.327 / 0.237. Clark-West, B against A: p 0.032, 0.011, 0.0035. Diebold-Mariano on squared error: p 0.11, 0.050, 0.020; on QLIKE none below 0.05.
+- Weakness found after the run: refitting on only 2019-2020 (which includes COVID) makes A worse than the plain Stage 1 forecast at 21 days (0.060 against 0.179 from 2021). So the 21-day gain of B is partly from a weak A. At 5 and 1 day B (0.385, 0.327) is still above the plain Stage 1 forecast (0.285, 0.287).
+- Negative for our model: from 2021, VIX alone (rescaled) forecasts 21-day volatility better than anything built from past returns (0.359). Raw VIX without rescaling scores only 0.080, because it sits above later movement.
+- Answer under the rules: information. c is above 0 in every version except one row a month at 1 day. B beats A out of sample. But c is below 1 in every estimate (0.61 to 0.89), and at 1 day significantly so, so a small part may be premium. The steady premium (VIX above later movement on most days) sits in the constant a, not in the residual.
+- For Stage 4: the planned rule "sell when the residual is above its past median" is fixed and will be tested as written. These results suggest it may add little over selling every month: each 0.1 of residual adds only about 0.02 to the gap between VIX and later movement.
+- Tests: 52 passed.

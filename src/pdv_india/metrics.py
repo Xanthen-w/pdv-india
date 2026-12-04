@@ -48,3 +48,24 @@ def clark_west(y, pred_small, pred_large, lags: int) -> tuple[float, float]:
     f = (y - a) ** 2 - ((y - b) ** 2 - (a - b) ** 2)
     stat = f.mean() / np.sqrt(newey_west_variance(f, lags))
     return float(stat), float(stats.norm.sf(stat))
+
+
+def ols_hac(y, x, lags: int) -> tuple[np.ndarray, np.ndarray]:
+    """Least squares with a constant first, and Newey-West covariance of the coefficients."""
+    y = np.asarray(y, dtype=float)
+    z = np.column_stack([np.ones(len(y)), np.asarray(x, dtype=float)])
+    beta, *_ = np.linalg.lstsq(z, y, rcond=None)
+    u = z * (y - z @ beta)[:, None]
+    meat = u.T @ u
+    for k in range(1, min(lags, len(y) - 1) + 1):
+        g = u[k:].T @ u[:-k]
+        meat += (1 - k / (lags + 1)) * (g + g.T)
+    bread = np.linalg.inv(z.T @ z)
+    return beta, bread @ meat @ bread
+
+
+def wald_p(beta, cov, r) -> float:
+    """p-value for the single restriction r @ beta = 0."""
+    r = np.asarray(r, dtype=float)
+    t = (r @ beta) / np.sqrt(r @ cov @ r)
+    return float(2 * stats.norm.sf(abs(t)))
