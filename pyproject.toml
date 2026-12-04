@@ -3,7 +3,17 @@ name = "pdv-india"
 version = "0.1.0"
 description = "Path-dependent volatility on Nifty and Bank Nifty"
 requires-python = "==3.11.*"
-dependencies = ["numpy", "pandas>=2.2,<3", "scipy", "statsmodels", "arch", "scikit-learn", "matplotlib", "pyarrow"]
+dependencies = [
+    "numpy",
+    "pandas>=2.2,<3",
+    "scipy",
+    "statsmodels",
+    "arch",
+    "scikit-learn",
+    "matplotlib",
+    "pyarrow",
+    "duckdb>=2.0.1",
+]
 
 [dependency-groups]
 dev = ["pytest"]

@@ -111,3 +111,22 @@ Residual e = log(VIX / Stage 1 walk-forward PDV forecast), 1 Jan 2019 to 31 Jul 
 - Answer under the rules: information. c is above 0 in every version except one row a month at 1 day. B beats A out of sample. But c is below 1 in every estimate (0.61 to 0.89), and at 1 day significantly so, so a small part may be premium. The steady premium (VIX above later movement on most days) sits in the constant a, not in the residual.
 - For Stage 4: the planned rule "sell when the residual is above its past median" is fixed and will be tested as written. These results suggest it may add little over selling every month: each 0.1 of residual adds only about 0.02 to the gap between VIX and later movement.
 - Tests: 52 passed.
+
+## 4 Dec 2026: senior's option data, first look (no trade results)
+- One DuckDB file: Nifty nearest weekly options and spot, 1-minute, 1 Jan 2020 to 21 Aug 2026. 59.9 million option rows, 1,647 days, 349 expiries, 0 to 7 days to expiry. No futures, no monthly contracts beyond the nearest expiry.
+- Spot at the last bar by 15:30 against our daily close: median gap 0.04%, above 0.2% on 4.1% of days. Our close is NSE's 30-minute average, so small gaps are expected. Largest: 24 Feb 2021 (1.6%), the NSE outage day when trading ran late.
+- Missing against our calendar: 5 muhurat sessions and 2 normal days (8 Sep 2025, 30 Jan 2026).
+- At-the-money call and put have a trade in the last 5 minutes on 98.7% and 98.8% of days. Strikes are 50 points apart.
+- Expiry dates against the Stage 2 rule: they agree except two weeks with a muhurat session, 4 Nov 2021 and 21 Oct 2025. There the expiry was the day before. Our rule treats a muhurat session as a normal day. This affects 2 of about 340 Nifty weekly expiries in Stage 2. Stage 2 is not rerun.
+- Bars stamped after 15:30 on 26 Feb, 2 Mar and 4 Mar 2026 look like errors and will be ignored.
+- The trade has to be weekly, not monthly. Draft rules: `docs/stage4_rules.md`, waiting for approval.
+
+## 4 Dec 2026: option pricing code and daily option table (no trade results)
+- User chose the weekly design (option A) on 4 Dec 2026. `docs/stage4_rules.md` is marked approved; costs and lot sizes are still to be filled.
+- `pricing.py`: Black-76 price, delta, gamma, vega, theta, implied volatility and the parity forward. Tests: a textbook value (Hull, Black's model put 1.1166), put-call parity, every Greek against small bumps, implied volatility round trips, impossible prices rejected.
+- `options.py` and the build: 206,996 rows (strikes within 10% of spot), 1,642 days, 349 expiries. Rebuild takes about 5 seconds.
+- Data check with a placeholder rate of 6.5%, nearest expiry, strike nearest spot, 1,308 days (expiry days left out): implied volatility against India VIX, correlation 0.928. Average 15.4% against 17.3%. By year the weekly level is 1.3 to 3.1 points below VIX in 2020-2025 and equal in 2026.
+- Parity forward against spot: median +0.05%, 5% to 95% range -0.11% to +0.22%.
+- March 2020: weekly implied volatility reached 126% (24 Mar) while VIX was 84%.
+- The call and put implied volatilities are equal at the strike used for the forward. That follows from the method and is not a check.
+- Tests: 91 passed.
