@@ -11,7 +11,7 @@ So the trade becomes weekly. This also gives about 340 trades instead of about 7
 
 ## Data
 - Options and spot: senior's database, Nifty nearest weekly options, 1-minute bars, 1 Jan 2020 to 21 Aug 2026.
-  Use is subject to the licence of the data owner (to be confirmed). Raw data is never committed.
+  The senior allowed its use in this project (5 Dec 2026). Raw data is never shared or committed.
 - Price of the day: last 1-minute close at or before 15:30. On 24 Feb 2021 (NSE outage, trading ran late): last bar at or before 17:00. Muhurat sessions are skipped.
 - Bars stamped after the close on 26 Feb, 2 Mar and 4 Mar 2026 are ignored.
 - Main sample: trades that end by 31 Jul 2026. Trades in August 2026 are reported separately.
@@ -20,7 +20,7 @@ So the trade becomes weekly. This also gives about 340 trades instead of about 7
 - Forward F from put-call parity at the strike nearest to spot: F = K + (C - P) * exp(rT).
 - Black-76 on the forward. Implied volatility for each option from its own price.
 - T in years = trading days to expiry / 252, the same convention as the rest of the project. Expiry is the market close.
-- Rate r: 91-day T-bill yield if supplied by 12 Dec; otherwise the RBI repo rate. Effect checked by moving r by 1 point.
+- Rate r: RBI 91-day Treasury Bill, implicit yield at cut-off of the latest auction before day t, converted to continuous compounding (file supplied 5 Dec 2026). Effect checked by moving r by 1 point.
 
 ## The trade
 | Step | Rule |

@@ -137,3 +137,11 @@ Residual e = log(VIX / Stage 1 walk-forward PDV forecast), 1 Jan 2019 to 31 Jul 
 - Assumed, not confirmed: NSE charges from Jan 2020 to Mar 2023 (0.053% options, 0.002% futures, the rate shown before Apr 2023); SEBI fee Rs 10 per crore throughout; the 1 Jul 2020 uniform stamp duty also used for Jan to Jun 2020; Rs 20 brokerage per order with one lot per order. Each is far smaller than STT or the spread.
 - Example, one unit, sell a straddle at 2 x 100 points and buy it back at 2 x 60, four orders, no spread or hedge: 1.56 points in Jun 2020 (lot 75), 4.09 in Jun 2024 (lot 25), 1.60 in Jun 2025 (lot 75), 1.89 in Jun 2026 (lot 65). That is 0.8% to 2.0% of the 200 points collected. Brokerage is most of it: Rs 80 spread over the lot, 3.2 points when the lot was 25.
 - Tests: 109 passed.
+
+## 5 Dec 2026: interest rate for option pricing (no trade results)
+- The senior allowed use of the option data in this project (told by the user, 5 Dec 2026).
+- Rate: RBI's table of 91-day Treasury Bill auctions (Excel supplied by the user, 1993 to 2 Dec 2026). The user also pasted the same table; all 408 auctions since 2019 agree.
+- Each trading day uses the implicit yield at cut-off of the latest auction strictly before that day, converted to continuous compounding. 4 auctions since 2019 issued nothing and are skipped. Longest wait since an auction: 22 days (Sep 2024).
+- Check: the published yield against the one implied by the cut-off price over 91 days differs by at most 0.02 points.
+- Yield by year (average): 2019 5.85%, 2020 3.75%, 2021 3.38%, 2022 5.06%, 2023 6.79%, 2024 6.75%, 2025 5.78%, 2026 5.41%. The 6.5% placeholder used in the 4 Dec pricing check was too high in 2020-2022 by about 3 points. For a weekly option this moves the price by about 0.1 point.
+- Tests: 112 passed.

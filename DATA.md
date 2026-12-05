@@ -11,9 +11,10 @@ Raw files live in `data/raw` and are never committed. Rebuild with `uv run pytho
 | S&P 500 daily close | `us/sp500_index.csv.gz` | skfolio 1.15.10 Python package | 2 Jan 1990 to 28 Dec 2022. Package license BSD-3 (copy in `us`). Used only for the US check |
 | US VIX daily | `us/vix_history.pdf`, `us/vix_history.csv` | Cboe website, 4 Dec 2026 | The user saved Cboe's `VIX_History.csv` page as a PDF (142 pages). The CSV is all 9,329 rows read from it, 2 Jan 1990 to 2 Dec 2026. Used only for the US check |
 | Stock minute prices | `minute_2026_nifty500` | User's senior | Not used in the main plan. Origin and permission to be recorded |
-| Nifty weekly options and spot, 1 minute | `5_DuckDB_NIFTY_NearestWeeklyOptions_and_Spot_1min_2020-Aug2026` | User's senior, 4 Dec 2026 | One DuckDB file. Nearest weekly expiry only (0 to 7 days), calls and puts, all strikes, 1 Jan 2020 to 21 Aug 2026. No futures. Probably from Global Datafeeds (paid). Owner and permission to be recorded. For Stage 4 |
+| Nifty weekly options and spot, 1 minute | `5_DuckDB_NIFTY_NearestWeeklyOptions_and_Spot_1min_2020-Aug2026` | User's senior, 4 Dec 2026 | One DuckDB file. Nearest weekly expiry only (0 to 7 days), calls and puts, all strikes, 1 Jan 2020 to 21 Aug 2026. No futures. Probably from Global Datafeeds (paid). The senior allowed its use in this project (user, 5 Dec 2026); the original vendor is not confirmed, so the data is never shared. For Stage 4 |
 | Nifty 50 index, 1 minute | `2_NIFTY50_Index_1min_Candles_2020-2024` | User's senior, 4 Dec 2026 | Yearly zips of Global Datafeeds files. Not used; overlaps the Kaggle minute set |
 | Nifty indices and VIX, daily | `6_NIFTY_Indices_and_VIX_Daily_2000-Dec2026` | User's senior, 4 Dec 2026 | To 3 Dec 2026. Not used; may serve as a cross-check |
+| 91-day Treasury Bill auctions | `Auctions of 91-Day Government of India Treasury Bills.xlsx` (top of `data/raw`) | Reserve Bank of India, supplied by the user on 5 Dec 2026 | Every auction, Jan 1993 to 2 Dec 2026. Implicit yield at cut-off, actual/365. Rate for Stage 4 option pricing |
 | India VIX, 1 minute | `4_India_VIX_1min_Candles_2020-2026` | User's senior | Folder is empty |
 
 ## Rules for the daily table

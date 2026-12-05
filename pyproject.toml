@@ -13,6 +13,7 @@ dependencies = [
     "matplotlib",
     "pyarrow",
     "duckdb>=2.0.1",
+    "openpyxl>=3.1.5",
 ]
 
 [dependency-groups]
