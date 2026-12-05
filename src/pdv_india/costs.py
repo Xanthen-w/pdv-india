@@ -1,7 +1,8 @@
 """Trading costs and lot sizes, read from reference/costs.csv and reference/lot_sizes.csv.
 
 All costs are in rupees for one unit of the index (one index point = Rs 1).
-Brokerage is a flat amount per order, so it is spread over the lot size.
+Brokerage is a flat amount per order, so it is spread over the units in one order:
+lot size x lots per order. Main result: 10 lots per order (approved 5 Dec 2026); check: 1.
 """
 import pandas as pd
 
@@ -9,6 +10,8 @@ from . import config
 
 COSTS = config.ROOT / "reference" / "costs.csv"
 LOTS = config.ROOT / "reference" / "lot_sizes.csv"
+LOTS_PER_ORDER = 10        # main result
+LOTS_PER_ORDER_CHECK = 1   # small retail trader, worst case
 
 
 def read_costs() -> pd.DataFrame:
@@ -35,7 +38,8 @@ def rate(costs: pd.DataFrame, date, item: str, applies_to: str, side: str) -> fl
     return float(rows["rate"].iloc[0]) if len(rows) else 0.0
 
 
-def trade_cost(costs: pd.DataFrame, date, instrument: str, side: str, price: float, units: float, lot: int) -> dict:
+def trade_cost(costs: pd.DataFrame, date, instrument: str, side: str, price: float, units: float, lot: int,
+               lots_per_order: int = LOTS_PER_ORDER) -> dict:
     """Costs of buying or selling `units` of an option ('option') or future ('future') at `price`.
 
     For an option, price is the premium; for a future, the futures price. Spread is not included.
@@ -47,7 +51,7 @@ def trade_cost(costs: pd.DataFrame, date, instrument: str, side: str, price: flo
         "exchange": r("exchange") * value,
         "sebi": r("sebi") * value,
         "stamp": r("stamp") * value,
-        "brokerage": r("brokerage") * abs(units) / lot,
+        "brokerage": r("brokerage") * abs(units) / (lot * lots_per_order),
     }
     out["gst"] = rate(costs, date, "gst", instrument, side) * (out["brokerage"] + out["exchange"] + out["sebi"])
     out["total"] = sum(out.values())

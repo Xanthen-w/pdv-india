@@ -145,3 +145,4 @@ Residual e = log(VIX / Stage 1 walk-forward PDV forecast), 1 Jan 2019 to 31 Jul 
 - Check: the published yield against the one implied by the cut-off price over 91 days differs by at most 0.02 points.
 - Yield by year (average): 2019 5.85%, 2020 3.75%, 2021 3.38%, 2022 5.06%, 2023 6.79%, 2024 6.75%, 2025 5.78%, 2026 5.41%. The 6.5% placeholder used in the 4 Dec pricing check was too high in 2020-2022 by about 3 points. For a weekly option this moves the price by about 0.1 point.
 - Tests: 112 passed.
+- Lots per order (user, 5 Dec 2026, before any trade result): the main result uses orders of 10 lots; one lot per order is a check. This replaces the one-lot assumption in the 4 Dec cost example. With 10 lots, brokerage falls to a tenth (e.g. 0.32 instead of 3.2 points per four orders when the lot was 25). Tests: 113 passed.

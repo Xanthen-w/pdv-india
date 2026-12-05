@@ -21,7 +21,7 @@ def test_option_stt_changes_on_the_right_days():
 
 
 def test_sell_100_point_option_in_2025():
-    c = trade_cost(C, "2025-06-10", "option", "sell", 100.0, 75, lot=75)
+    c = trade_cost(C, "2025-06-10", "option", "sell", 100.0, 75, lot=75, lots_per_order=1)
     assert c["stt"] == pytest.approx(0.001 * 7500)
     assert c["stamp"] == 0.0  # stamp duty is paid by the buyer
     assert c["brokerage"] == pytest.approx(20.0)
@@ -30,7 +30,7 @@ def test_sell_100_point_option_in_2025():
 
 
 def test_buyer_pays_stamp_not_stt():
-    c = trade_cost(C, "2025-06-10", "option", "buy", 100.0, 75, lot=75)
+    c = trade_cost(C, "2025-06-10", "option", "buy", 100.0, 75, lot=75, lots_per_order=1)
     assert c["stt"] == 0.0 and c["stamp"] == pytest.approx(0.00003 * 7500)
 
 
@@ -45,3 +45,13 @@ def test_exercise_stt():
     ("2026-01-27", True, 65)])
 def test_lot_sizes_at_each_change(expiry, monthly, lot):
     assert lot_size(expiry, monthly) == lot
+
+
+def test_brokerage_spread_over_lots_per_order():
+    C = read_costs()
+    one = trade_cost(C, "2024-06-10", "option", "sell", 100.0, 25, lot=25, lots_per_order=1)
+    ten = trade_cost(C, "2024-06-10", "option", "sell", 100.0, 25, lot=25, lots_per_order=10)
+    assert one["brokerage"] == pytest.approx(20.0)
+    assert ten["brokerage"] == pytest.approx(2.0)
+    assert ten["stt"] == one["stt"]  # percentage costs do not depend on order size
+    assert trade_cost(C, "2024-06-10", "option", "sell", 100.0, 25, lot=25)["brokerage"] == ten["brokerage"]

@@ -44,6 +44,7 @@ Weeks not traded earn zero.
 ## Costs (every trade, buy and sell)
 - STT, NSE transaction charges, SEBI fee, stamp duty, GST, and brokerage of Rs 20 per order. Each has its own dated rate in `reference/costs.csv`, with sources. This file is filled before the backtest is run.
 - Lot sizes by date in `reference/lot_sizes.csv`, needed for the per-order brokerage.
+- Orders of 10 lots each (approved by the user on 5 Dec 2026, before any trade result). Brokerage per unit = Rs 20 x 1.18 / (lot size x 10). Options and the hedge future alike.
 - Bid-ask spread: the data has no quotes. Assumed spread = max(0.5 index point, 1% of the option price). Pay half of it on every option trade. Futures: 1 index point.
 
 ## What we report
@@ -59,6 +60,7 @@ Weeks not traded earn zero.
 3. No delta hedge.
 4. Without 20 Feb to 30 Jun 2020.
 5. Rate moved by 1 point.
+6. One lot per order (a small retail trader).
 
 ## How to read the results
 - Stage 3 found the residual is mostly information. So we expect the PDV-residual version **not** to beat "every week" by much. If it does, we check why before believing it.
