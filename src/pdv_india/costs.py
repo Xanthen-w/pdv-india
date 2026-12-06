@@ -39,10 +39,13 @@ def rate(costs: pd.DataFrame, date, item: str, applies_to: str, side: str) -> fl
 
 
 def trade_cost(costs: pd.DataFrame, date, instrument: str, side: str, price: float, units: float, lot: int,
-               lots_per_order: int = LOTS_PER_ORDER) -> dict:
+               lots_per_order: int = LOTS_PER_ORDER, one_order: bool = False) -> dict:
     """Costs of buying or selling `units` of an option ('option') or future ('future') at `price`.
 
     For an option, price is the premium; for a future, the futures price. Spread is not included.
+    Brokerage: an order holds lot x lots_per_order units of the position. With one_order=True the
+    whole trade is one order whatever its size (the daily hedge of a 10-lot straddle), so it pays
+    the brokerage share of one position unit even when `units` is a fraction.
     """
     value = abs(units) * price
     r = lambda item: rate(costs, date, item, instrument, side)
@@ -51,7 +54,7 @@ def trade_cost(costs: pd.DataFrame, date, instrument: str, side: str, price: flo
         "exchange": r("exchange") * value,
         "sebi": r("sebi") * value,
         "stamp": r("stamp") * value,
-        "brokerage": r("brokerage") * abs(units) / (lot * lots_per_order),
+        "brokerage": r("brokerage") * (1.0 if one_order else abs(units)) / (lot * lots_per_order),
     }
     out["gst"] = rate(costs, date, "gst", instrument, side) * (out["brokerage"] + out["exchange"] + out["sebi"])
     out["total"] = sum(out.values())

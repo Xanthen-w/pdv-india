@@ -65,3 +65,12 @@ Weeks not traded earn zero.
 ## How to read the results
 - Stage 3 found the residual is mostly information. So we expect the PDV-residual version **not** to beat "every week" by much. If it does, we check why before believing it.
 - About 340 weeks is still a short history for a strategy that can lose heavily in a crash. Ranges are shown for every headline number.
+
+## Implementation notes (5 Dec 2026, decided before the first real run)
+- Theta P&L is the change in the straddle's value when only time passes (reprice with one day less, F and volatility fixed), not theta x one day. A weekly option loses value like sqrt(T), so the start-of-day rate misses up to about 17% of a day's decay near expiry. Found with a made-up Black-76 market in the tests. Gamma stays 0.5 x gamma x move squared, as written above.
+- Futures spread: 1 index point, half paid on each hedge trade, like the options.
+- Each day's hedge is one order, whatever its size, so it pays one order's brokerage (spread over 10 lots).
+- Hold to expiry (check 2): STT on exercise is paid by the option holder, so the seller pays none. The hedge settles at the same closing price with no trade.
+- If the entry or exit day has no option data (8 Sep 2025, 30 Jan 2026), the nearest day with data inside the week is used. Days to expiry are counted on the trading calendar without muhurat sessions.
+- An expiry labelled on a holiday (29 Jun 2023) is treated as expiring the trading day before, as NSE does.
+- The residuals end on 31 Jul 2026 with Stage 1, so August 2026 trades are shown only for "every week".

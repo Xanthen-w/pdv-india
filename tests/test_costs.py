@@ -55,3 +55,11 @@ def test_brokerage_spread_over_lots_per_order():
     assert ten["brokerage"] == pytest.approx(2.0)
     assert ten["stt"] == one["stt"]  # percentage costs do not depend on order size
     assert trade_cost(C, "2024-06-10", "option", "sell", 100.0, 25, lot=25)["brokerage"] == ten["brokerage"]
+
+
+def test_hedge_is_one_order_whatever_its_size():
+    C = read_costs()
+    small = trade_cost(C, "2025-06-10", "future", "sell", 25000.0, 0.1, lot=75, lots_per_order=10, one_order=True)
+    big = trade_cost(C, "2025-06-10", "future", "sell", 25000.0, 0.9, lot=75, lots_per_order=10, one_order=True)
+    assert small["brokerage"] == big["brokerage"] == pytest.approx(20.0 / 750)
+    assert big["stt"] == pytest.approx(9 * small["stt"])
