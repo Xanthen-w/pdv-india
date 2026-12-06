@@ -162,3 +162,14 @@ Rules: `docs/stage4_rules.md`, fixed before this run. One unit of the index, sho
 - The six weeks with the largest unexplained P&L are all large-move weeks (Apr 2025, Mar 2026, May 2025, Dec 2020, the 2024 election week, Dec 2023). There 0.5 x gamma x move squared is a poor guide for options a few days from expiry; vega and unexplained partly cancel (together -9 points per week).
 - August 2026 (outside the main sample, every week only): 3 weeks, -4.4, +104.5, +104.4 points.
 - Tests: 123 passed.
+
+## 6 Dec 2026: robustness, two-exponential kernel
+Rules: `docs/robustness_rules.md`, written before any result. Run: `uv run python -m pdv_india.robustness` (about 5 minutes; needs Stage 1 forecasts and Stage 4 weeks). Tables: `reports/tables/robustness_*.csv`. Main results are unchanged; TSPL reruns give the logged numbers to four decimals.
+- US check: two-exponential train R2 0.9484, test R2 0.8693, test RMSE 0.0334 (TSPL 0.9472 / 0.8625 / 0.0343). The authors' two-exponential code on the same data: 0.9484 / 0.8694. Kernels: R1 fast rate 50.7 per year (half-life 3.4 trading days) and slow 3.8 (46 days), 80% on the slow one; R2 17.0 and 1.2 per year, 42% on the slow one.
+- Stage 1 (walk-forward, test 2019 to Jul 2026): the ranking of PDV, HAR, GARCH and "same as yesterday" is the same for all 7 targets. R2 TSPL / two-exponential: VIX 0.813 / 0.820, Nifty 1d 0.495 / 0.482, 5d 0.485 / 0.479, 21d 0.270 / 0.271, Bank Nifty 1d 0.556 / 0.543, 5d 0.562 / 0.562, 21d 0.367 / 0.369. Diebold-Mariano: the two-exponential model is worse for Nifty 1d (squared error p = 0.026, QLIKE p = 0.005); no other difference at 5%.
+- Residual: correlation with the TSPL residual 0.952; half-life 14.7 days (TSPL 12.6).
+- Stage 3 fair test: c between 0.62 and 0.94 in all 18 versions (TSPL 0.60 to 0.89). c = 0 rejected at 21 and 5 days in every version, as before. Of 54 tests (c = 0, c = 1, c = b in 18 versions), 3 change side of 5%: 1 day with control, c = b (p 0.042 to 0.132); 1 day one row a month, c = 0 (p 0.064 to 0.034, and 0.059 to 0.033 with control).
+- Stage 3 out of sample, Clark-West B against A: 21 days p = 0.057 (TSPL 0.032), 5 days 0.015 (0.011), 1 day 0.005 (0.004). At 21 days the gain is no longer below 5%. Diebold-Mariano squared error B against A at 5 days: 0.075 (0.0495).
+- Verdict unchanged: the residual is mostly information (c well above 0, mostly not different from 1). The out-of-sample support at 21 days is borderline and should be described that way.
+- Stage 4 timing with the two-exponential residual: the signal agrees with the TSPL signal in 89% of weeks. Picked weeks earn 0.097% of spot less than skipped weeks, p = 0.11 (TSPL: -0.023%, p = 0.77). Version Sharpe -0.24 (-0.86 to 0.37). Still no gain from the signal.
+- Tests: 130 passed.

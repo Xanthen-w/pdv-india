@@ -42,8 +42,12 @@ class Data:
         return self._garch[key]
 
 
-def forecasts(data: Data, name: str, kind: str, h: int, col="var_total", train_start=None, test_start=TEST_START):
-    """Walk-forward forecasts. kind is 'vix' or 'rv'. Returns target and forecasts (volatility)."""
+def forecasts(data: Data, name: str, kind: str, h: int, col="var_total", train_start=None, test_start=TEST_START,
+              kernel="tspl", only=None):
+    """Walk-forward forecasts. kind is 'vix' or 'rv'. Returns target and forecasts (volatility).
+
+    kernel: PDV kernel ('tspl' main, 'exp2' robustness check). only: names of the models to run (default all).
+    """
     x = data.x(name)
     var = data.var(name, col)
     har = har_inputs(var)
@@ -61,7 +65,7 @@ def forecasts(data: Data, name: str, kind: str, h: int, col="var_total", train_s
     end = end.where(ok)
 
     def pdv(train, test, cutoff):
-        return fit(x.loc[train], y_ok.loc[train]).predict(x.loc[test])
+        return fit(x.loc[train], y_ok.loc[train], kernel=kernel).predict(x.loc[test])
 
     def har_model(train, test, cutoff):
         return ols_predict(har.loc[train].to_numpy(), y_ok.loc[train], har.loc[test].to_numpy())
@@ -78,6 +82,8 @@ def forecasts(data: Data, name: str, kind: str, h: int, col="var_total", train_s
         "Same as yesterday": lambda train, test, c: yesterday.loc[test],
         "Training average": lambda train, test, c: np.full(len(test), y_ok.loc[train].mean()),
     }
+    if only is not None:
+        models = {k: models[k] for k in only}
     out = run(models, end, train_start, test_start, TEST_END)
     out.insert(0, "target", y_ok.loc[out.index])
     return out

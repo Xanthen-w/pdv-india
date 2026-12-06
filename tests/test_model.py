@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from pdv_india.metrics import r2, rmse
-from pdv_india.model import DT, LAGS, features, fit, kernel_weights, return_matrix
+from pdv_india.model import DT, LAGS, canonical_exp2, exp2_weights, features, fit, kernel_weights, return_matrix
 
 
 def prices(n, seed=1):
@@ -75,3 +75,33 @@ def test_scores():
     assert r2([1, 2, 3], [1, 2, 3]) == 1
     assert r2([1, 2, 3], [2, 2, 2]) == 0
     assert rmse([0, 0], [3, 4]) == pytest.approx(np.sqrt(12.5))
+
+
+@pytest.mark.parametrize("lam0,lam1,theta", [(60.0, 10.0, 0.3), (2000.0, 0.1, 0.5), (5.0, 5.0, 0.0), (300.0, 2.0, 1.0)])
+def test_two_exponential_weights_add_up_and_fade(lam0, lam1, theta):
+    w = exp2_weights(lam0, lam1, theta)
+    assert len(w) == LAGS
+    assert w.sum() * DT == pytest.approx(1)
+    assert (np.diff(w) <= 0).all() and (w >= 0).all()
+
+
+def test_two_exponential_weights_match_hand_calculation():
+    tau = np.arange(3) / 252
+    raw = 0.7 * 50 * np.exp(-50 * tau) + 0.3 * 4 * np.exp(-4 * tau)
+    assert exp2_weights(50, 4, 0.3, 3) == pytest.approx(raw / (raw.sum() / 252))
+
+
+def test_swapping_the_two_exponentials_changes_nothing():
+    assert exp2_weights(50, 4, 0.3) == pytest.approx(exp2_weights(4, 50, 0.7))
+    assert canonical_exp2([4, 50, 0.7, 1, 30, 0.2]) == pytest.approx([50, 4, 0.3, 30, 1, 0.8])
+
+
+def test_two_exponential_fit_finds_known_answer():
+    x = return_matrix(prices(LAGS + 1500))
+    theta = (80.0, 6.0, 0.4, 25.0, 2.0, 0.6)
+    r1, s = features(x.to_numpy(), x.to_numpy() ** 2, theta, "exp2")
+    y = pd.Series(0.05 - 0.09 * r1 + 0.8 * s, index=x.index)
+    got = fit(x, y, kernel="exp2")
+    assert got.kernel == "exp2" and len(got.params()) == 9
+    assert rmse(y, got.predict(x)) < 1e-4
+    assert got.beta == pytest.approx([0.05, -0.09, 0.8], rel=0.05)

@@ -1,0 +1,8 @@
+case,r2_tspl,r2_exp2,qlike_tspl,qlike_exp2,dm_se_exp2_vs_tspl,p_se,dm_qlike_exp2_vs_tspl,p_qlike,ranking_tspl,ranking_exp2,same_ranking
+VIX,0.813098,0.820121,0.0524865,0.0576331,-0.427951,0.668736,1.32679,0.184738,Same as yesterday > PDV > HAR > GARCH,Same as yesterday > PDV > HAR > GARCH,True
+nifty 1d,0.494734,0.482069,0.314892,0.331485,2.22979,0.0258789,2.7961,0.00522492,PDV > HAR > GARCH > Same as yesterday,PDV > HAR > GARCH > Same as yesterday,True
+nifty 5d,0.484728,0.478961,0.269643,0.269339,1.15776,0.247109,-0.0688081,0.94515,PDV > Same as yesterday > HAR > GARCH,PDV > Same as yesterday > HAR > GARCH,True
+nifty 21d,0.269952,0.270591,0.357757,0.369039,-0.134626,0.892922,1.02407,0.305933,PDV > HAR > GARCH > Same as yesterday,PDV > HAR > GARCH > Same as yesterday,True
+banknifty 1d,0.556202,0.542586,0.299763,0.297017,1.76777,0.0772612,-0.432025,0.665773,PDV > HAR > GARCH > Same as yesterday,PDV > HAR > GARCH > Same as yesterday,True
+banknifty 5d,0.561805,0.562393,0.240328,0.232328,-0.102027,0.918746,-1.58535,0.113055,Same as yesterday > PDV > HAR > GARCH,Same as yesterday > PDV > HAR > GARCH,True
+banknifty 21d,0.367349,0.36936,0.343634,0.340522,-0.252295,0.800841,-0.557207,0.577453,PDV > HAR > GARCH > Same as yesterday,PDV > HAR > GARCH > Same as yesterday,True

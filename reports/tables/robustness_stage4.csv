@@ -1,0 +1,5 @@
+signal,weeks,picked,avg_pct_picked,avg_pct_skipped,difference,hac_se,p_value,table,version,traded,total_points,avg_points_traded,avg_pct_traded,hit_rate,sharpe,max_drawdown_pct,worst_week_pct,worst_week,sharpe_lo,sharpe_hi,signal_agrees_with_tspl
+PDV exp2 residual,336,161,-0.0410964,0.0560517,-0.0971481,0.0615456,0.114457,timing,,,,,,,,,,,,,
+HAR residual,336,101,0.00503193,0.0114226,-0.00639065,0.105256,0.951586,timing,,,,,,,,,,,,,
+,336,,,,,,,summary,every week,336,191.601,0.570241,0.00950159,0.604167,0.100593,7.42723,-4.30178,2020-04-03,-0.549081,0.790869,
+,336,,,,,,,summary,PDV exp2 residual,161,-1344.39,-8.35024,-0.0410964,0.596273,-0.237151,12.1175,-4.30178,2020-04-03,-0.855014,0.374359,0.889881
