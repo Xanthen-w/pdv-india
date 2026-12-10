@@ -148,6 +148,7 @@ Residual e = log(VIX / Stage 1 walk-forward PDV forecast), 1 Jan 2019 to 31 Jul 
 - Lots per order (user, 5 Dec 2026, before any trade result): the main result uses orders of 10 lots; one lot per order is a check. This replaces the one-lot assumption in the 4 Dec cost example. With 10 lots, brokerage falls to a tenth (e.g. 0.32 instead of 3.2 points per four orders when the lot was 25). Tests: 113 passed.
 
 ## 5 Dec 2026: Stage 4 backtest, weekly straddle (main results)
+*Stage 4 numbers in this entry are superseded on 10 Dec 2026: a strike filter dropped the week of 13-18 Mar 2020 (see the 10 Dec entry). Kept as first reported.*
 Rules: `docs/stage4_rules.md`, fixed before this run. One unit of the index, short one ATM call and put, hedged each close with the synthetic future, all costs, 10 lots per order. Tables: `reports/tables/stage4_*.csv`.
 - Weeks: 348 signals; 341 with at least 2 days held (6 too short, 1 beyond the data); 339 run (1 without an entry price, 1 without an exit price); 336 end by 31 Jul 2026 (main), 3 in August.
 - Every week: average +0.57 points per week (+0.0095% of spot), hit rate 60%, Sharpe 0.10 (95% range -0.55 to 0.79), maximum drawdown 7.4% of spot, worst week -4.3% (3 Apr 2020). Total +192 points over 336 weeks. The edge is about zero.
@@ -164,6 +165,7 @@ Rules: `docs/stage4_rules.md`, fixed before this run. One unit of the index, sho
 - Tests: 123 passed.
 
 ## 6 Dec 2026: robustness, two-exponential kernel
+*Stage 4 numbers in this entry are superseded on 10 Dec 2026: a strike filter dropped the week of 13-18 Mar 2020 (see the 10 Dec entry). Kept as first reported.*
 Rules: `docs/robustness_rules.md`, written before any result. Run: `uv run python -m pdv_india.robustness` (about 5 minutes; needs Stage 1 forecasts and Stage 4 weeks). Tables: `reports/tables/robustness_*.csv`. Main results are unchanged; TSPL reruns give the logged numbers to four decimals.
 - US check: two-exponential train R2 0.9484, test R2 0.8693, test RMSE 0.0334 (TSPL 0.9472 / 0.8625 / 0.0343). The authors' two-exponential code on the same data: 0.9484 / 0.8694. Kernels: R1 fast rate 50.7 per year (half-life 3.4 trading days) and slow 3.8 (46 days), 80% on the slow one; R2 17.0 and 1.2 per year, 42% on the slow one.
 - Stage 1 (walk-forward, test 2019 to Jul 2026): the ranking of PDV, HAR, GARCH and "same as yesterday" is the same for all 7 targets. R2 TSPL / two-exponential: VIX 0.813 / 0.820, Nifty 1d 0.495 / 0.482, 5d 0.485 / 0.479, 21d 0.270 / 0.271, Bank Nifty 1d 0.556 / 0.543, 5d 0.562 / 0.562, 21d 0.367 / 0.369. Diebold-Mariano: the two-exponential model is worse for Nifty 1d (squared error p = 0.026, QLIKE p = 0.005); no other difference at 5%.
@@ -173,3 +175,60 @@ Rules: `docs/robustness_rules.md`, written before any result. Run: `uv run pytho
 - Verdict unchanged: the residual is mostly information (c well above 0, mostly not different from 1). The out-of-sample support at 21 days is borderline and should be described that way.
 - Stage 4 timing with the two-exponential residual: the signal agrees with the TSPL signal in 89% of weeks. Picked weeks earn 0.097% of spot less than skipped weeks, p = 0.11 (TSPL: -0.023%, p = 0.77). Version Sharpe -0.24 (-0.86 to 0.37). Still no gain from the signal.
 - Tests: 130 passed.
+
+## 7 Dec 2026: Stage 4 diagnosis (why version 1 earned about zero; no new trades)
+From `stage4_weeks.parquet`, 336 main weeks. Descriptive only.
+- Weekly implied volatility at entry averaged 15.4%; Nifty's volatility over the days held, 13.4%. Implied was above it in 71% of weeks (median ratio 1.30). India VIX on the entry days averaged 17.0%, so weekly options carry less premium than VIX.
+- Gross gain 6.8 points a week on an average premium of 266 points (2.6%).
+- The worst 16 weeks (5%) lost 5,506 points; the other 320 made 5,698.
+- At exit (the day before expiry) the straddle still held 48 points of time value on average, 18% of the premium.
+- Implied volatility across days to expiry (approximate, from the at-the-money straddle): about 15.4% to 15.7% for 1 to 4 days left. No clear slope, so the vega loss is not from the term structure.
+
+## 7 Dec 2026: Stage 4 version 2, fixes from the diagnosis (asked for by the user)
+*Stage 4 numbers in this entry are superseded on 10 Dec 2026: a strike filter dropped the week of 13-18 Mar 2020 (see the 10 Dec entry). Kept as first reported.*
+Rules: `docs/stage4_v2_rules.md`, written before this run. Run: `uv run python -m pdv_india.stage4_v2`. Tables: `reports/tables/stage4_v2_*.csv`. Version 1 is unchanged and reproduces (+0.57 points, 191.6 in total).
+Two of the eight versions (hold to expiry, no hedge with early exit) had been seen as version 1 checks before the rules were written, so full-sample numbers are in-sample.
+- Full sample, 336 weeks, average points / Sharpe (95% range) / max drawdown % / hedge trades per week:
+  - daily hedge, exit early (v1): +0.57 / 0.10 (-0.55 to 0.79) / 7.4 / 3.75
+  - daily hedge, to expiry: +13.08 / 0.69 (0.02 to 1.39) / 5.8 / 3.75
+  - band 0.25, exit early: -0.39 / 0.05 (-0.61 to 0.73) / 10.1 / 1.79
+  - band 0.25, to expiry: +10.82 / 0.56 (-0.08 to 1.23) / 7.3 / 1.53
+  - band 0.5, exit early: -1.18 / -0.02 (-0.74 to 0.65) / 12.4 / 1.02
+  - band 0.5, to expiry: +9.67 / 0.46 (-0.25 to 1.14) / 10.8 / 0.82
+  - no hedge, exit early: +17.18 / 0.82 (0.10 to 1.58) / 9.2 / 0
+  - no hedge, to expiry: +10.40 / 0.26 (-0.36 to 0.90) / 17.9 / 0; worst week -9.8% (6 Mar 2020)
+- Negative: band hedging lowered hedge costs (2.88 to 2.42 and 1.68 points a week) but lowered the gain before costs more (6.82 to 5.40 and 3.87). Its delta P&L is -478 and -992 points: the band trades only after a big move, and a hedge placed then loses when the move reverses.
+- Holding to expiry adds 10 to 13 points a week under every hedge rule (option costs 3.37 to 1.76 points a week, plus the last day's decay). Without 20 Feb to 30 Jun 2020, daily hedge to expiry: +10.73, Sharpe 0.55 (-0.19 to 1.36).
+- Walk-forward choice (best average over the previous 104 weeks; 232 weeks from 13 Jan 2022): +7.28 points a week, Sharpe 0.33 (-0.59 to 1.41), max drawdown 9.5%, worst week -3.6% (17 Mar 2026). Version 1 on the same weeks: -1.11, Sharpe -0.10 (-0.86 to 0.84), drawdown 6.7%. Difference +0.040% of spot a week, HAC t 1.01, p = 0.31. Not significant.
+- The walk-forward rule chose "no hedge, exit early" in 164 weeks, "no hedge, to expiry" 35, "daily hedge, to expiry" 28, "band 0.5, to expiry" 5. So most of its gain comes from not hedging, which carries crash risk and relies on within-week reversals seen in 2020-2026 but not in 2010-2019.
+- Answer: the fixes raise P&L in sample, but the honest walk-forward test cannot tell the gain from luck (p = 0.31). Not shown: the extra margin on expiry day and the capital needed for unhedged positions.
+- Tests: 135 passed.
+
+## 10 Dec 2026: strike filter bug; weekly Stage 4 corrected
+Found while checking why monthly trades did not run. The weekly option table kept strikes within 10% of spot. In March 2020 the held strike moved further than that, so the week of 13-18 Mar 2020 had "no exit price" and was dropped, and two days of the week of 20-25 Mar 2020 had no price, so the hedge was not adjusted during the rebound. Now strikes within 50% of spot are kept (`options.py`). No rule changed. Only these two weeks changed: -373.8 points (was left out) and -283.5 (was +269.2). Total -926.5 points.
+- Every week: +0.57 -> **-2.18** points a week, Sharpe 0.10 -> **-0.21** (-0.81 to 0.55), max drawdown 7.4% -> 10.6%. 337 weeks (was 336). 2020 average +8.4 -> -9.9; other years unchanged.
+- PDV residual -4.24 -> -10.43; HAR -7.58 -> -16.59. Timing p 0.77 -> 0.17 (PDV), 0.95 -> 0.26 (HAR): picked weeks earn 0.091% and 0.105% of spot less than skipped weeks.
+- Checks: hold to expiry +13.08 -> +10.31, Sharpe 0.69 -> 0.44 (-0.26 to 1.23), now not above zero at 95%. No hedge +17.18 -> +14.45, Sharpe 0.82 -> 0.52 (-0.13 to 1.38). Spread 0 +3.80 -> +1.07. Without Feb-Jun 2020 unchanged (-1.42).
+- Version 2 walk-forward: +7.48 against v1 -1.16 on the same 233 weeks, difference p = 0.30 (was 0.31). Chose no hedge in 203 of 233 weeks.
+- Robustness, timing with the two-exponential residual: picked weeks earn 0.159% of spot less, p = 0.027 (was -0.097%, p = 0.11). Still no gain; now the signal picks significantly worse weeks, as "information" predicts. Other robustness tables unchanged.
+- Tests: 151 passed.
+
+## 10 Dec 2026: Stage 4 monthly straddle (the design approved on 3 Dec)
+Rules: `docs/stage4_monthly_rules.md` (written before any monthly price was processed; three amendments after the first run, listed there). Run: `uv run python -m pdv_india.stage4_monthly`. Tables: `reports/tables/stage4_monthly_*.csv`.
+- Data: folder 1 (1-minute, 2020-2024) and folder 3 (tick, 2025 to 2 Jul 2026). Source check: all 147,053 overlapping 2020-2024 closes identical to the DuckDB; 2025-2026 tick closes equal on 98.7% of 1,582 rows (median difference 0; the larger gaps are on expiry days, which the backtest does not use). Real futures price on 608 of 1,122 held days (2023 on); parity forward otherwise.
+- First run (before the amendments; 74 months; Mar 2020, Oct 2020 and Mar 2026 not run, Apr 2025 used a weekly contract): +27.69 points a month, Sharpe 0.81 (-0.00 to 1.50). **Superseded.**
+- Corrected, 77 months, Feb 2020 to Jun 2026: every month **+13.77** points a month (+0.10% of spot), hit rate 64%, Sharpe **0.27** (-0.17 to 1.35), max drawdown 8.2%, worst month -8.0% (entered 28 Feb 2020).
+- Where the money went (77 months, points): theta +18,462, gamma -16,275, vega -539, unexplained +561; gross +2,208; costs -1,148 (52% of gross; options 614, hedge 535).
+- PDV residual: 38 months, +4.72, Sharpe 0.05. HAR: 31 months, +12.43, Sharpe 0.12. Timing p = 0.55 and 0.99. No gain from the signal.
+- Checks (points a month, Sharpe, range): hold to expiry +25.70, 0.53 (-0.09 to 1.47); wings -1.87, -0.09; spread 0 +21.56, 0.39; spread x2 +5.98, 0.15; no hedge -25.67, -0.19, drawdown 25.7%; 1 lot per order +5.63, 0.15; parity forward only +13.32, 0.26; without Feb-Jun 2020 +17.53, 0.56 (-0.30 to 1.41).
+- By year (average points): 2020 -1.8, 2021 +31.1, 2022 +7.6, 2023 +28.2, 2024 0.0, 2025 +57.5, 2026 (5 months) -88.6. Costs rose from about 12 to 27 points a month in 2026.
+- At-the-money monthly implied volatility at entry 16.5% against India VIX 17.6%, correlation 0.992.
+- Exit moved one day earlier in 1 month (Oct 2020).
+- Tests: 151 passed.
+
+## 10 Dec 2026: measured bid-ask spreads (2025 to 2 Jul 2026)
+Run: `uv run python -m pdv_india.spread_check`. Tables: `reports/tables/spread_check_*.csv`. Last usable quote at or before the 15:30 bar.
+- Weekly options at our trades (306 usable of 320): median spread 0.58 points (0.54% of mid), 90th percentile 1.70 (1.36%), against the assumed 1.31 (1%). Wider than assumed in 7% of trades. The weekly assumption was too harsh.
+- Monthly options (68 of 68): median 4.75 points (1.72% of mid), 90th percentile 14.3 (3.15%), against the assumed 3.25 (1%). Wider than assumed in 62%. The monthly assumption was too kind.
+- Near-month future (371 days): median 3.0 points, 90th percentile 7.0, against the assumed 1 point. Midday median about 2.9, so not a closing effect. Too kind.
+- Rerun with half the measured spread: weekly v1 (80 weeks of 2025-2026) -0.18 -> -0.04 points a week (cheaper options, dearer hedge). Monthly (17 months) +14.51 -> +5.22 points a month. The weekly rerun with the assumed spread reproduces the backtest to 1e-13.

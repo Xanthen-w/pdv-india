@@ -29,6 +29,7 @@ HAC_LAGS = 4
 class Setup:
     spread_mult: float = 1.0   # 0, 1 or 2 times the assumed spread
     hedge: bool = True
+    band: float = 0.0          # hedge only when |net delta| is above this (0 = every close); version 2
     to_expiry: bool = False    # hold to expiry and settle at intrinsic value
     r_shift: float = 0.0       # added to the T-bill rate
     lots_per_order: int = fees.LOTS_PER_ORDER
@@ -167,18 +168,26 @@ def run_week(w, m: Market, setup: Setup, cost_table, lot: int) -> tuple[dict, li
         return {"status": "no exit price"}, []
 
     fee_opt = spr_opt = fee_hed = spr_hed = 0.0
+    hedge_trades = 0
     for side_price in (q["c"], q["p"]):
         a, b = _trade_costs(cost_table, w.entry, "sell", side_price, lot, setup)
         fee_opt += a; spr_opt += b
 
     def rehedge(h_old, h_new, day, f):
-        nonlocal fee_hed, spr_hed
+        nonlocal fee_hed, spr_hed, hedge_trades
         dh = h_new - h_old
         if dh != 0:
+            hedge_trades += 1
             a, b = _trade_costs(cost_table, day, "buy" if dh > 0 else "sell", f, lot, setup, "future", abs(dh), True)
             fee_hed += a; spr_hed += b
 
-    h = q["delta"] if setup.hedge else 0.0   # long futures = minus the short straddle's delta
+    def target(h_now, delta):
+        """Futures to hold: the straddle's delta if the net delta is outside the band, else unchanged."""
+        if not setup.hedge:
+            return 0.0
+        return delta if abs(delta - h_now) > setup.band else h_now
+
+    h = target(0.0, q["delta"])   # long futures = minus the short straddle's delta
     rehedge(0.0, h, w.entry, q["f"])
     steps, skipped = [], 0
     for day in days[1:]:
@@ -201,7 +210,7 @@ def run_week(w, m: Market, setup: Setup, cost_table, lot: int) -> tuple[dict, li
         q = q1
         last = day == w.exit
         if not last or setup.to_expiry:
-            h_new = q["delta"] if setup.hedge else 0.0
+            h_new = target(h, q["delta"])
             rehedge(h, h_new, day, q["f"])
             h = h_new
 
@@ -229,7 +238,7 @@ def run_week(w, m: Market, setup: Setup, cost_table, lot: int) -> tuple[dict, li
         "status": "ok", "strike": k, "entry_spot": entry_spot, "entry_forward": f0,
         "entry_straddle": None, "entry_iv": None, "gross": gross,
         "fees_options": fee_opt, "spread_options": spr_opt, "fees_hedge": fee_hed, "spread_hedge": spr_hed,
-        "costs": cost, "pnl": gross - cost, "days_skipped": skipped,
+        "costs": cost, "pnl": gross - cost, "days_skipped": skipped, "hedge_trades": hedge_trades,
         "iv_fallbacks": int(s["fallback"].sum()) if len(s) else 0,
     }
     for col in ("delta", "gamma", "theta", "vega", "unexplained"):
@@ -287,12 +296,13 @@ def max_drawdown(x: np.ndarray) -> float:
     return float(np.max(np.maximum.accumulate(cum) - cum))
 
 
-def sharpe(x: np.ndarray) -> float:
+def sharpe(x: np.ndarray, periods: int = 52) -> float:
     s = np.std(x, ddof=1)
-    return float(np.mean(x) / s * np.sqrt(52)) if s > 0 else np.nan
+    return float(np.mean(x) / s * np.sqrt(periods)) if s > 0 else np.nan
 
 
-def block_bootstrap_sharpe(x: np.ndarray, block=BLOCK, reps=REPS, seed=config.SEED) -> tuple[float, float]:
+def block_bootstrap_sharpe(x: np.ndarray, block=BLOCK, reps=REPS, seed=config.SEED,
+                           periods: int = 52) -> tuple[float, float]:
     rng = np.random.default_rng(seed)
     n = len(x)
     nb = int(np.ceil(n / block))
@@ -300,23 +310,24 @@ def block_bootstrap_sharpe(x: np.ndarray, block=BLOCK, reps=REPS, seed=config.SE
     idx = (starts[:, :, None] + np.arange(block)).reshape(reps, -1)[:, :n]
     sample = x[idx]
     s = sample.std(axis=1, ddof=1)
-    sh = np.where(s > 0, sample.mean(axis=1) / s * np.sqrt(52), np.nan)
+    sh = np.where(s > 0, sample.mean(axis=1) / s * np.sqrt(periods), np.nan)
     lo, hi = np.nanpercentile(sh, [2.5, 97.5])
     return float(lo), float(hi)
 
 
-def score(pnl_pct: pd.Series, pnl_pts: pd.Series, traded: pd.Series, dates: pd.Series, boot=True) -> dict:
+def score(pnl_pct: pd.Series, pnl_pts: pd.Series, traded: pd.Series, dates: pd.Series, boot=True,
+          periods: int = 52, block: int = BLOCK) -> dict:
     x = pnl_pct.to_numpy(float)
     out = {
         "weeks": len(x), "traded": int(traded.sum()),
         "total_points": float(pnl_pts.sum()), "avg_points_traded": float(pnl_pts[traded].mean()),
         "avg_pct_traded": float(pnl_pct[traded].mean()),
         "hit_rate": float((pnl_pts[traded] > 0).mean()),
-        "sharpe": sharpe(x), "max_drawdown_pct": max_drawdown(x),
+        "sharpe": sharpe(x, periods), "max_drawdown_pct": max_drawdown(x),
         "worst_week_pct": float(x.min()), "worst_week": dates.iloc[int(np.argmin(x))].date(),
     }
     if boot:
-        out["sharpe_lo"], out["sharpe_hi"] = block_bootstrap_sharpe(x)
+        out["sharpe_lo"], out["sharpe_hi"] = block_bootstrap_sharpe(x, block=block, periods=periods)
     return out
 
 

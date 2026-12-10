@@ -11,7 +11,7 @@ from . import config
 
 DB = config.RAW / "5_DuckDB_NIFTY_NearestWeeklyOptions_and_Spot_1min_2020-Aug2026" / "NIFTY_NearestWeeklyOptions_and_Spot_1min_2020-Aug2026.duckdb"
 LATE_CLOSE = {"2021-02-24": "17:00:00"}
-WIDTH = 0.10  # keep strikes within 10% of spot
+WIDTH = 0.50  # keep strikes within 50% of spot, so a strike held through a crash is not lost (10% dropped 13-18 Mar 2020)
 
 _CUTOFF = "CASE " + " ".join(f"WHEN date = DATE '{d}' THEN TIME '{t}'" for d, t in LATE_CLOSE.items()) + " ELSE TIME '15:30:00' END"
 

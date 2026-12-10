@@ -1,0 +1,3 @@
+signal,months,picked,avg_pct_picked,avg_pct_skipped,difference,hac_se,p_value
+PDV residual,77,38,0.0324283,0.166229,-0.133801,0.225976,0.553781
+HAR residual,77,31,0.0972464,0.102187,-0.00494032,0.270425,0.985424

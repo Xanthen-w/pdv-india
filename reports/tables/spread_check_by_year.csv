@@ -1,0 +1,5 @@
+trade,year,trades,usable,median_spread,p90_spread,median_assumed,median_spread_pct,p90_spread_pct,median_assumed_pct,share_wider_than_assumed
+monthly,2025,46,46,4.125,11.6,3.065,1.61166,3.13962,1,0.608696
+monthly,2026,22,22,5.85,18.44,3.617,1.81171,3.1085,1,0.636364
+weekly,2025,206,206,0.6,1.775,1.1945,0.642324,1.36593,1,0.092233
+weekly,2026,114,100,0.5,1.65,1.5625,0.413929,1.14548,1,0.02

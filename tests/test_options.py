@@ -16,7 +16,7 @@ def make_db():
     opts = [("2023-03-01", "15:10:00", 20000, "CALL", 100.0, 5), ("2023-03-01", "15:29:00", 20000, "CALL", 101.0, 7),
             ("2023-03-01", "15:45:00", 20000, "CALL", 555.0, 9),   # after the close: ignored
             ("2023-03-01", "15:20:00", 20000, "PUT", 90.0, 4),
-            ("2023-03-01", "15:29:00", 25000, "CALL", 0.1, 1),     # more than 10% from spot: dropped
+            ("2023-03-01", "15:29:00", 31000, "CALL", 0.1, 1),     # more than 50% from spot: dropped
             ("2021-02-24", "16:59:00", 15000, "PUT", 80.0, 3)]
     for d, t, k, typ, c, v in opts:
         con.execute("INSERT INTO options_data VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)", [d, f"{d} {t}", k, typ, "2023-03-02", c, c, c, c, v])

@@ -1,0 +1,4 @@
+version,weeks,traded,total_points,avg_points_traded,avg_pct_traded,hit_rate,sharpe,max_drawdown_pct,worst_week_pct,worst_week,sharpe_lo,sharpe_hi
+every month,77,77,1060.17,13.7685,0.100198,0.636364,0.268715,8.17307,-8.00616,2020-02-28,-0.17265,1.35113
+PDV residual,77,38,179.254,4.71722,0.0324283,0.631579,0.0462953,8.17307,-8.00616,2020-02-28,-0.304467,1.11765
+HAR residual,77,31,385.419,12.4329,0.0972464,0.645161,0.115104,8.17307,-8.00616,2020-02-28,-0.225027,1.22859

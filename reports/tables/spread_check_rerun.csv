@@ -1,0 +1,3 @@
+trades,n,avg_pnl_assumed,avg_pnl_measured,avg_spread_options_assumed,avg_spread_options_measured,avg_spread_hedge_assumed,avg_spread_hedge_measured,quotes_used,quotes_missing
+monthly,17,14.5147,5.21842,7.49401,14.0324,1.17918,3.93708,68,0
+weekly v1,80,-0.180554,-0.0411843,3.08393,1.78358,0.498982,1.65996,306,14

@@ -1,0 +1,5 @@
+version,weeks
+"no hedge, exit early",168
+"no hedge, to expiry",35
+"daily hedge, to expiry",25
+"band 0.5, to expiry",5

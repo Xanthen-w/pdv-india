@@ -1,5 +1,6 @@
 """Rebuild all processed data: uv run python -m pdv_india.build"""
 from . import config
+from . import gfdl, tick
 from .daily import build_daily
 from .options import DB, build_options
 from .rates import TBILL, build_rates
@@ -29,6 +30,22 @@ def main() -> None:
         print("options:", len(opts), "rows,", opts["date"].nunique(), "days,", opts["expiry"].nunique(), "expiries")
     else:
         print("option database not found, skipped:", DB)
+    if gfdl.FOLDER.exists():
+        nifty_close = daily[daily["index_name"] == "nifty"].set_index("date")["close"]
+        g_opts, g_fut = gfdl.build(nifty_close)
+        g_opts.to_parquet(config.PROCESSED / "gfdl_options_daily.parquet", index=False)
+        g_fut.to_parquet(config.PROCESSED / "gfdl_futures_daily.parquet", index=False)
+        print("GFDL options:", len(g_opts), "rows,", g_opts["date"].nunique(), "days | futures:",
+              g_fut["date"].nunique(), "days, from", g_fut["date"].min().date())
+    else:
+        print("GFDL option folder not found, skipped:", gfdl.FOLDER)
+    if (tick.FOLDER / "listing.json").exists():
+        t_opts, t_fut = tick.build()
+        t_opts.to_parquet(config.PROCESSED / "tick_options_daily.parquet", index=False)
+        t_fut.to_parquet(config.PROCESSED / "tick_futures_daily.parquet", index=False)
+        print("tick options:", len(t_opts), "rows,", t_opts["date"].nunique(), "days | futures:", len(t_fut), "days")
+    else:
+        print("tick subset not found, skipped:", tick.FOLDER)
 
 
 if __name__ == "__main__":
