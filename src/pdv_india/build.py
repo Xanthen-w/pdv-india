@@ -1,6 +1,6 @@
 """Rebuild all processed data: uv run python -m pdv_india.build"""
 from . import config
-from . import gfdl, tick
+from . import dhan, gfdl, tick
 from .daily import build_daily
 from .options import DB, build_options
 from .rates import TBILL, build_rates
@@ -46,6 +46,14 @@ def main() -> None:
         print("tick options:", len(t_opts), "rows,", t_opts["date"].nunique(), "days | futures:", len(t_fut), "days")
     else:
         print("tick subset not found, skipped:", tick.FOLDER)
+    if dhan.FILE.exists():
+        d_opts, d_spot = dhan.build()
+        d_opts.to_parquet(config.PROCESSED / "dhan_options_daily.parquet", index=False)
+        d_spot.to_parquet(config.PROCESSED / "dhan_spot.parquet", index=False)
+        print("Dhan options:", len(d_opts), "rows,", d_opts["date"].nunique(), "days,", d_opts["expiry"].nunique(),
+              "expiries, to", d_opts["date"].max().date())
+    else:
+        print("Dhan option file not found, skipped:", dhan.FILE)
 
 
 if __name__ == "__main__":

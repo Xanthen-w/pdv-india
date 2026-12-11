@@ -18,7 +18,7 @@ TABLES = config.ROOT / "reports" / "tables"
 YEAR = 252
 COVID = (pd.Timestamp("2020-02-20"), pd.Timestamp("2020-06-30"))
 # Diwali muhurat sessions: evening trading, skipped by the rules and left out of day counts.
-MUHURAT = pd.to_datetime(["2020-11-14", "2021-11-04", "2022-10-24", "2023-11-12", "2024-11-01", "2025-10-21"])
+MUHURAT = pd.to_datetime(["2020-11-14", "2021-11-04", "2022-10-24", "2023-11-12", "2024-11-01", "2025-10-21", "2026-11-08"])
 SIGNAL_START = pd.Timestamp("2019-01-01")
 MIN_HELD = 2
 BLOCK, REPS = 4, 10_000
