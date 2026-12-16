@@ -2,4 +2,40 @@
 \section{Limitations and conclusion}
 \label{sec:conclusion}
 
-% TODO: draft (see the report outline).
+\paragraph{Limitations.}
+\begin{itemize}
+  \item \textbf{Short trading history.} The trades cover 2020 to 2026: 337 weeks and
+    77 months, with one crash. A strategy that sells insurance can look fine for
+    years and then lose heavily. The Sharpe ranges are wide for this reason.
+  \item \textbf{Costs before 2025 are assumed.} Spreads were measured only for 2025
+    to July 2026. A few small charges are assumed: exchange fees before April 2023,
+    the SEBI fee and the Rs~20 brokerage. Each is small next to STT and spreads. The weekly hedge is priced at the parity forward, not a traded
+    future.
+  \item \textbf{Capital and margin are not modelled.} Selling a straddle needs margin,
+    more so when unhedged or near expiry, so returns on capital are not reported.
+  \item \textbf{One index for implied volatility.} India VIX belongs to Nifty, so
+    Stage~3 says nothing about Bank Nifty.
+  \item \textbf{The SEBI test shows timing, not cause.} Other changes happened close
+    to November 2024, including the election weeks.
+  \item \textbf{Data assumptions.} Weeks after July 2026 use a flat smile beyond the
+    broker's price window on 5 days. A few event dates (the first weekly expiries and
+    two Budget announcement dates) could not be confirmed.
+\end{itemize}
+
+\paragraph{Conclusion.} Indian volatility is, like US volatility, mostly
+path-dependent. Past Nifty returns alone explain 81\% of India VIX's day-to-day
+variation out of sample, and the PDV model ranks first among the models built from
+past returns for realized volatility, if not by a significant margin. The part of
+India VIX that past returns cannot explain is mostly information: about 0.8 of it
+reappears in the next month's movement. The fear that sellers can hope to collect is
+India VIX's steady excess over realized volatility, not its surprises, and that
+excess is thin. Selling delta-hedged weekly straddles under rules fixed in advance
+earned slightly less than nothing after Indian costs. Timing the sales by the
+residual made them worse, as the information reading predicts. A monthly straddle
+did better, but not by more than luck allows once real spreads are counted. In 16
+weeks the rules had never seen, the weekly trade lost again.
+
+The natural next steps are to paper-trade the monthly straddle with real fills and
+margin, to extend the trading test as new weeks arrive, and to test whether the
+residual helps option \emph{buyers} or risk managers, for whom information, not
+premium, is what counts.
