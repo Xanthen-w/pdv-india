@@ -1,7 +1,8 @@
 """Draw the report and slide figures from the frozen result tables.
 
 Reads only reports/tables/*.csv and data/processed/*.parquet. Never refits or reruns
-anything, so drawing a figure cannot change a result. Writes PDFs to reports/figures/.
+anything, so drawing a figure cannot change a result. Writes PDFs to reports/figures/:
+fig_<name>.pdf for the report and fig_<name>_slide.pdf, the same chart without its title.
 
 Run: uv run python scripts/make_figures.py
 """
@@ -30,6 +31,7 @@ GOOD = "#3a8f5c"
 BAD = "#c0504d"
 
 WIDE = (6.3, 3.0)  # full text width of the report
+NO_DATE = {"CreationDate": None}  # no timestamp, so an unchanged figure stays byte-identical
 
 plt.rcParams.update({
     "font.family": "serif",
@@ -49,10 +51,17 @@ plt.rcParams.update({
 
 
 def save(fig, name: str) -> None:
+    """Write the report version (with its finding as a title) and a slide version
+    without the title, because on a slide the frame title already states the finding.
+    Both come from the same drawing, so they can differ only in the title."""
     OUT.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT / f"{name}.pdf")
+    fig.savefig(OUT / f"{name}.pdf", metadata=NO_DATE)
+    for ax in fig.axes:
+        for loc in ("left", "center", "right"):
+            ax.set_title("", loc=loc)
+    fig.savefig(OUT / f"{name}_slide.pdf", metadata=NO_DATE)
     plt.close(fig)
-    print("wrote", OUT / f"{name}.pdf")
+    print("wrote", OUT / f"{name}.pdf", "and", OUT / f"{name}_slide.pdf")
 
 
 def kernel() -> None:
