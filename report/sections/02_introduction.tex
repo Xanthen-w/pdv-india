@@ -1,0 +1,56 @@
+% Introduction
+\section{Introduction}
+\label{sec:introduction}
+
+India VIX is computed by NSE from Nifty option prices. It is the volatility, in
+yearly terms, that those prices imply for the next 30 calendar days.
+Figure~\ref{fig:vix_vs_realized} sets it against the volatility Nifty actually showed
+over the following 21 trading days. From 2019 to July 2026, India VIX was the higher
+of the two on 85.0\% of days, on average 17.3\% against 14.8\%. From 2015 the share
+is 85.4\%.
+
+There are two ways to read this gap. The first is that it is a \emph{premium}:
+option sellers carry the risk of a crash, and buyers pay them a steady fee for
+taking it, whatever the market expects. The second is that it is
+\emph{information}: the option market knows things that past prices do not show,
+such as a coming Budget, an election or a global scare, and VIX rises ahead of real
+movement. The two readings matter for different people. A risk manager who treats
+VIX as a forecast wants the information. An option seller wants the fee.
+
+To separate them we need a forecast of VIX built only from past prices. The
+path-dependent volatility (PDV) model of \citet{guyon2023} gives one. It predicts
+volatility from two weighted summaries of past daily returns, the recent trend and
+the recent size of moves, and on US data it explains about 85\% of the variation
+in the VIX out of sample. Whatever part of India VIX this model cannot explain is
+our \emph{residual}. We then ask how much of the residual shows up in later
+movement.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_vix_vs_realized}
+  \caption{India VIX against Nifty's volatility over the next 21 trading days,
+    measured from 5-minute returns plus the overnight move, January 2019 to July 2026.}
+  \label{fig:vix_vs_realized}
+\end{figure}
+
+The project has four stages, each with its own question.
+\begin{enumerate}
+  \item Does the PDV model forecast Indian volatility, both India VIX and the
+    realized volatility of Nifty and Bank Nifty, better than standard benchmarks?
+  \item Do Indian features (overnight gaps, Budget, RBI and expiry days) improve it,
+    and did volatility behave differently after SEBI's option rules of November 2024?
+  \item Is the India VIX residual information or premium?
+  \item Can a trader collect the premium by selling delta-hedged Nifty straddles,
+    after all Indian costs, and does selling only when the residual is high help?
+\end{enumerate}
+
+We are not aware of an earlier test of the PDV model on Indian indices. Beyond that,
+we add three things to the paper: a test of the residual that does not mix up
+information and premium (Section~\ref{sec:stage3}), a trading test with every
+Indian charge and measured bid-ask spreads (Section~\ref{sec:stage4}), and a final
+check on 16 weeks of option prices that arrived after the rules were fixed.
+
+Two rules run through the whole project. First, every forecast and trade uses only
+data known at the time, and models are refitted forward through time. Second, the
+tests and the trading rules were written down before their results were seen, and
+results that went against us are reported in full. Several did.

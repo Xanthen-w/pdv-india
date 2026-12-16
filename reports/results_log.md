@@ -245,3 +245,8 @@ Rules: `docs/stage4_after_aug_rules.md`, written before this run (the user decid
 - Check, the 12 test weeks without filled prices: version 1 +21.60, hold to expiry +36.84. Leaving out the four big-move weeks flips the sign; this is the bias the fill rule avoids, so it is not a result.
 - Reading: in-sample version 1 averaged -0.020% a week; the new weeks average -0.136% with a standard error of 0.161%, so they are consistent with no edge. Hold to expiry (in-sample +0.049%) is not confirmed: -0.060% in the new weeks, but 16 weeks cannot reject either. Implied volatility rose from about 9% (August) to 15-18% (November) and October-November had large moves (Nifty 22,600 to 25,850), which cost the seller through vega (-696) and gamma.
 - Code: `dhan.py` (reader), `stage4_after_aug.py`; 8 Nov 2026 added to the muhurat list (no earlier result affected). Tests: 155 passed.
+
+## 14 Dec 2026: numbers first computed for the report (descriptive, no new test)
+- India VIX against Nifty's next-21-day realized volatility on the Stage 1 test dates (1,859 days, 1 Jan 2019 to 2 Jul 2026, the window of Figure "VIX vs realized"): VIX higher on 85.0% of days, average 17.3% against 14.8%. The 85.4% above is from 2015.
+- Kernel weight relative to today, our US TSPL fit: a return 1 month (21 days) ago keeps 0.173 (R1) and 0.214 (R2); delta1 = 5.6 and delta2 = 12.7 trading days.
+- Correction: the Stage 1 table above gives HAR, Nifty 21 days as 0.235; the CSV value 0.23447 rounds to 0.234, as in the report table.

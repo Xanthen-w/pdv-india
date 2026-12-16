@@ -1,0 +1,109 @@
+% Stage 3: information or premium?
+\section{Stage 3: information or premium?}
+\label{sec:stage3}
+
+\textbf{Mostly information. When India VIX is higher than past returns explain,
+Nifty does go on to move more: about 0.8 of the extra shows up in later volatility.
+The steady premium sits in VIX's average level, not in its day-to-day surprises.}
+
+\subsection{The residual}
+
+For each day of the test period we define
+\begin{equation}
+  e_t = \log \frac{\text{VIX}_t}{\widehat{\text{VIX}}_t},
+  \label{eq:residual}
+\end{equation}
+where $\widehat{\text{VIX}}_t$ is the Stage~1 walk-forward PDV forecast. It uses
+returns up to day $t$ only, so $e_t$ is known at that day's close. Over 1,880 days
+from 2019 to July 2026 the residual averages $-0.04$ with a spread of 0.15, and it
+is above zero on 31\% of days. It is persistent but fades: its correlation with
+itself is 0.95 a day later and 0.16 a month later, a half-life of 12.6 trading days.
+It is unrelated to the day's return. The correlation between its daily change and
+the scaled daily return is 0.03 in our test period. In training (2009 to 2018) it
+is $-0.04$, and the paper reports 0.005 for the US. So the residual moves for its own
+reasons, which is what we would expect of news the option market sees and past
+prices do not.
+
+\subsection{The fair test}
+
+A tempting test is to regress the gap between VIX and later realized volatility on
+the residual. But VIX sits on both sides of that regression, so the two would move
+together even if the residual meant nothing. We use instead
+\begin{equation}
+  \log \text{RV}_{t,21} = a + b \log \widehat{\text{VIX}}_t + c\, e_t + \varepsilon_t .
+  \label{eq:fair}
+\end{equation}
+Since $\log \text{VIX}_t = \log \widehat{\text{VIX}}_t + e_t$, this splits VIX into
+the part past returns explain, with weight $b$, and the rest, with weight $c$. The
+answer is read from $c$:
+\begin{itemize}
+  \item $c=0$: none of the residual shows up in later movement. It is a pure
+    premium.
+  \item $c=1$: all of it does. It is pure information.
+  \item $c=b$: both parts of VIX are equally informative.
+\end{itemize}
+The 21-day windows of neighbouring days overlap, so standard errors are
+Newey--West with 42 lags. The test and what would count as each answer were written
+down before any Stage~3 number was seen.
+
+\paragraph{Result.} $b=0.86$ and $c=0.81$, with a 95\% range of 0.45 to 1.17. The
+test rejects $c=0$ at $p<0.0001$, but not $c=1$ ($p=0.31$) or $c=b$ ($p=0.82$). Each
+0.1 of residual raises later volatility by about 8\%. Figure~\ref{fig:residual_weight}
+shows that the answer holds at other horizons and in the checks.
+\begin{itemize}
+  \item \textbf{Adding the best forecast from past returns} (the Stage~1 PDV
+    forecast of 21-day volatility) as a control: $c=0.78$ (0.43 to 1.13). So the
+    residual adds information beyond what past returns can say about the future.
+  \item \textbf{Without the COVID months}: $c=0.73$ ($p<0.0001$).
+  \item \textbf{One row a month}, so that windows barely overlap (91 rows): $c=0.89$
+    ($p=0.002$).
+  \item \textbf{5 days}: $c=0.85$, $c=1$ not rejected ($p=0.33$). \textbf{1 day}:
+    $c=0.71$, and $c=1$ is rejected ($p=0.011$). At the shortest horizon a part of the
+    residual does look like premium. With one row a month at 1 day, $c$ is not
+    significant ($p=0.06$).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_residual_weight}
+  \caption{Weight $c$ on the India VIX residual in equation~\eqref{eq:fair}, with 95\%
+    ranges, at three horizons and in three versions. 0 would mean pure premium, 1
+    pure information.}
+  \label{fig:residual_weight}
+\end{figure}
+
+\subsection{Out of sample}
+
+Does the residual help a forecaster who did not know these results? From January
+2021 we refit three models each month, on rows from 2019 whose target was known by
+then. Model A uses the PDV volatility forecast alone, model B adds the residual, and
+model C uses India VIX alone. At 21 days, B raises out-of-sample $R^2$ from 0.060 to
+0.196 (Clark--West $p=0.032$). At 5 days it rises from 0.288 to 0.385 ($p=0.011$), and
+at 1 day from 0.291 to 0.327 ($p=0.004$). Two caveats weaken the 21-day result.
+\begin{itemize}
+  \item Model A is weak at 21 days, because its first fits rest on 2019--2020, which
+    includes COVID. It scores 0.060 against 0.179 for the plain Stage~1 forecast over
+    the same dates. At 5 and 1 days B still beats the plain forecast (0.385 against
+    0.285; 0.327 against 0.287).
+  \item With the two-exponential kernel the 21-day gain is no longer significant
+    ($p=0.057$; Section~\ref{sec:robustness}).
+\end{itemize}
+A result against our own model: from 2021, India VIX alone, rescaled, forecasts
+21-day volatility better than anything built from past returns ($R^2$ 0.359). Raw
+VIX without rescaling scores only 0.080, because it sits above later movement.
+
+\subsection{What this means}
+
+Under the rules we wrote first, the answer is \emph{information}. $c$ is clearly
+above zero at 21 and 5 days in every version, and the residual improves forecasts
+out of sample. But $c$ is below 1 in every estimate, so a small part may be premium.
+
+How does this fit with India VIX sitting above later volatility on 85\% of days?
+The steady premium sits in the constant $a$, not in the residual. VIX is too high on
+almost every day, by a similar amount, and a seller collects that whatever the
+residual says. The residual tells you when VIX is \emph{more} too high than usual,
+and that extra mostly turns into real movement. A seller who sells only when the
+residual is high therefore buys extra risk, not extra premium. Each 0.1 of residual
+adds only about 0.02 to the log gap between VIX and later volatility (that is,
+$1-c$). Stage~4 tests whether a trader can collect the steady premium, and whether
+the residual helps.

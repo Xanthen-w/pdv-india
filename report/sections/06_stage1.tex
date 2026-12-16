@@ -1,0 +1,66 @@
+% Stage 1: does the model forecast Indian volatility?
+\section{Stage 1: does the model forecast Indian volatility?}
+\label{sec:stage1}
+
+\textbf{Yes. For realized volatility it ranks first among the models from past
+returns, but its lead over HAR is small and not significant.}
+Table~\ref{tab:stage1} gives the out-of-sample $R^2$ for all seven targets over
+1,880 test days.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Out-of-sample $R^2$, January 2019 to July 2026, monthly walk-forward
+    refits. Best in each row in bold. The last column is the Diebold--Mariano
+    $p$-value of PDV against HAR on squared error.}
+  \label{tab:stage1}
+  \tabfile{tab_stage1}
+\end{table}
+
+\paragraph{India VIX.} Using only past Nifty returns, the model explains 81\% of
+India VIX's variation out of sample, close to the 86\% we found for the US. It beats
+HAR (0.754) and GARCH (0.736). Against GARCH the gain is significant ($p=0.03$);
+against HAR it is not ($p=0.09$). ``Same as yesterday'' does better still (0.971),
+as it did in the US, because it sees yesterday's VIX. So India VIX is, like the US
+VIX, mostly a function of the path of past returns. The 19\% it leaves unexplained is
+the residual studied in Stage~3.
+
+\paragraph{Realized volatility.} PDV has a higher $R^2$ than HAR and GARCH on all
+six targets, and it is best overall on five. The exception is Bank Nifty over 5 days,
+where ``same as yesterday'' scores 0.603 against PDV's 0.562. Its lead over GARCH is
+significant on squared error for four of the six (Nifty 1 day; Bank Nifty 1, 5 and
+21 days). Its lead over HAR is small (0.495 against 0.448 for Nifty 1 day; 0.367
+against 0.361 for Bank Nifty 21 days) and significant nowhere. HAR uses the same kind
+of information, recent squared moves at a few horizons, so a close race is what one
+should expect. As in the paper, $R^2$ falls with the horizon: from about 0.5 at 1
+day to about 0.3 at 21 days.
+
+\paragraph{What went against the model.} We report these results in full.
+\begin{itemize}
+  \item On QLIKE, which scores relative errors, so calm periods count as much as
+    stormy ones, HAR beats PDV for Nifty
+    5 days and all three Bank Nifty horizons. GARCH beats it for both indices at 5
+    and 21 days. None of these differences is significant.
+  \item Without the COVID crash (20 February to 30 June 2020), every $R^2$ falls
+    (India VIX to 0.603, Nifty 1 day to 0.280, Nifty 21 days to 0.112). HAR then
+    moves ahead of PDV at 21 days for both indices. The COVID months carry much of
+    the fit, and at 21 days they carry PDV's lead.
+  \item Without the overnight move in the target, HAR is ahead of PDV on $R^2$ for
+    five of the six realized targets. So part of PDV's edge depends on measuring
+    volatility the way an option holder feels it, overnight gaps included.
+\end{itemize}
+
+\paragraph{Checks that held.} Training India VIX from July 2010 instead of 2009 gives
+0.820. Testing from 2015 gives 0.806, and then PDV beats both HAR and GARCH with
+$p<0.005$. Using range-based volatility for every date, with training from 2006,
+puts PDV ahead of HAR on all six targets, and significantly so for Nifty 5 and 21
+days.
+
+\paragraph{The fitted kernels.} $\beta_1$ is negative and $\beta_2$ lies between 0
+and 1 in every fit, as in the paper. Two differences from the US stand out. For
+India VIX the trend kernel decays more slowly ($\alpha_1$ between 0.33 and 0.47,
+against 1.13 in the US), so India VIX remembers past falls for longer. For realized
+volatility $\alpha_1$ sits at our search limit of 12, which makes the trend memory
+close to a plain exponential. In three fits we tried, moving the limit anywhere
+from 10 to 60 changed the training error by less than 0.06\%, so it does not matter
+in practice.

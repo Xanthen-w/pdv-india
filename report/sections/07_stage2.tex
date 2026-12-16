@@ -1,0 +1,68 @@
+% Stage 2: Indian features
+\section{Stage 2: Indian features}
+\label{sec:stage2}
+
+\textbf{Overnight gaps and scheduled events help short-horizon forecasts a little.
+Budget days are the one clear event effect. Volatility's link to past returns
+changed around SEBI's 2024 rules, but we cannot pin the change on SEBI.}
+
+\paragraph{What we added.} Two kinds of input were added to the PDV model, using
+the kernel shapes already fitted in each month.
+\begin{itemize}
+  \item \textbf{Overnight gaps}: the trend and storminess of overnight returns
+    (open over the previous close) alone, as a separate $R_1$ and $\sqrt{R_2}$.
+  \item \textbf{Known events} in the forecast window: RBI policy days, Budget days,
+    and for short horizons the monthly and weekly expiry days. Each date counts
+    only once it was publicly known; for example, a Budget is treated as known 30
+    days ahead. Surprise RBI decisions are never used.
+\end{itemize}
+Adding inputs always improves the fit in sample, so the gain must hold out of
+sample. We call a larger model better only if its out-of-sample $R^2$ rises
+\emph{and} the Clark--West $p$-value is below $0.05/21 = 0.0024$. The division by 21
+is a Bonferroni correction: 7 targets times 3 larger models.
+
+\paragraph{Result.} The model with both additions passes in 4 of the 21 tests:
+Nifty 1 day ($R^2$ 0.495 to 0.504, $p=0.0006$), Nifty 5 days (0.485 to 0.496,
+$p=0.002$), Bank Nifty 1 day (0.556 to 0.568, $p=0.0001$) and Bank Nifty 5 days
+(0.562 to 0.570, $p=0.0003$). Neither addition passes alone. The gains are about one
+point of $R^2$, so they are real but small. Three results went the other way.
+\begin{itemize}
+  \item At 21 days the gap inputs \emph{lower} $R^2$ (Nifty 0.270 to 0.237, Bank
+    Nifty 0.367 to 0.331).
+  \item For India VIX no addition passes, and all three are worse on QLIKE.
+  \item In a check chosen after seeing the results, we left out every window that
+    contains a Budget day. The four gains then shrink below the bar (smallest
+    $p=0.004$). So the event gain is mostly the Budget.
+\end{itemize}
+
+\paragraph{Event days.} Figure~\ref{fig:event_days} shows, for each kind of day,
+Nifty's actual 1-day volatility over the model's forecast. On Budget days Nifty moved
+1.7 times the forecast (10 days; Bank Nifty 1.8 times). On the two election result
+days it moved 2.8 times, but two days are too few to test. RBI policy days and
+expiry days show no clear effect: their ratios are close to those of ordinary days.
+Ordinary days sit slightly below 1 (0.94). That is expected even for a fair forecast:
+the model minimises squared errors, and the average log of a noisy ratio is below
+zero.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_event_days}
+  \caption{Nifty's actual over forecast 1-day volatility on event days, January 2019
+    to July 2026, with 95\% ranges. The number of days is in brackets.}
+  \label{fig:event_days}
+\end{figure}
+
+\paragraph{SEBI's rules of November 2024.} From 20 November 2024 SEBI cut weekly
+expiries to one index per exchange and raised contract sizes. We tested whether the
+model's coefficients changed on that date. We used 20 months on each side and a Wald
+test with HAC errors. The test rejects ``no change'' for all five targets tried
+($p$ from $10^{-8}$ for India VIX to 0.021 for Bank Nifty 1 day). But a date chosen
+at random can also show a change. We therefore ran the same test on 78 fake dates,
+October 2016 to March 2023. Between 1\% and 12\% of them gave a larger statistic,
+depending on the target; Nifty 1 day is the clearest at 1\%. The level of volatility
+did not shift (average change within $\pm1.4\%$). What changed is the weight on past
+storminess, which rose: for India VIX from 0.34 to 0.88. Part of this comes from the
+2024 election weeks: without 15 May to 20 June 2024 the India VIX statistic falls
+from 39.8 to 15.0. So something changed around November 2024, most clearly for
+Nifty 1 day. Other changes happened at the same time, so the test shows timing,
+not cause.
