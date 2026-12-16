@@ -1,0 +1,331 @@
+% PDV India: slides for the finance club judges (about 10 minutes, 13 slides + backups).
+% Build: tectonic slides.tex   (from the slides/ folder)
+% Figures and tables come from scripts/make_figures.py; never edit them by hand.
+% Speaker notes: change the documentclass option to [notes=show] (or notes=only) to print them.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+
+\graphicspath{{../reports/figures/}}
+\newcommand{\tabfile}[1]{\input{../reports/figures/#1.tex}}
+
+% Plain look, one accent colour (the figures' blue).
+\definecolor{accent}{HTML}{1F6FD1}
+\definecolor{quiet}{HTML}{6B6B66}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{footline}{fg=quiet}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+  \scriptsize\insertframenumber\hspace{1.2em}\vspace{0.8em}}
+\newcommand{\source}[1]{\par\vfill{\scriptsize\color{quiet}#1}}
+
+\title{Is India VIX's extra fear a warning or a fee?}
+\subtitle{Path-dependent volatility on Nifty and Bank Nifty, and a test of selling it}
+\author{}  % to be filled by the author
+\date{December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \note{Thirty seconds. One question: when option prices show more fear than past
+  prices explain, is that fear information or a fee? Four stages, every test written
+  down before its result.}
+\end{frame}
+
+% 1 -------------------------------------------------------------------------
+\begin{frame}{India VIX sat above the volatility that followed on 85\% of days}
+  \centering
+  \includegraphics[width=0.86\textwidth]{fig_vix_vs_realized}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}\small
+      \textbf{A fee?} Sellers carry crash risk and buyers pay them for it, whatever
+      happens next.
+    \end{column}
+    \begin{column}{0.47\textwidth}\small
+      \textbf{A warning?} Options see news that past prices do not, and VIX rises
+      before real movement.
+    \end{column}
+  \end{columns}
+  \note{VIX averaged 17.3\% against 14.8\% realized, 2019 to July 2026. The gap matters
+  to two people: a risk manager wants information, an option seller wants the fee.
+  To split VIX into the part past prices explain and the rest, we need a model built
+  only from past prices.}
+\end{frame}
+
+% 2 -------------------------------------------------------------------------
+\begin{frame}{The data: 36 years of Nifty, 17 of India VIX, four sources of option prices}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Data & Period & Used for \\
+    \midrule
+    Nifty, Bank Nifty, India VIX, daily & From 1990, 2000, 2009 & Model inputs, VIX target \\
+    Nifty, Bank Nifty, 1-minute & 2015 to May 2026 & Realized volatility \\
+    Nifty options, 1-minute and tick & 2020 to Aug 2026 & Weekly and monthly trades \\
+    Best bid and ask (tick) & 2025 to Jul 2026 & Measured spreads \\
+    Nifty weekly options, Dhan & Jul to Dec 2026 & 16 weeks never seen \\
+    91-day T-bill auctions (RBI) & 1993 on & Option pricing \\
+    \bottomrule
+  \end{tabular}
+  \bigskip
+  \begin{itemize}
+    \item \textbf{Main sample ends 31 July 2026}, fixed before any test.
+    \item Every forecast uses only data known that day; models are refitted monthly.
+    \item Realized volatility includes the overnight move: 40\% of Nifty's variance.
+  \end{itemize}
+  \source{Daily data: NSE, and Kaggle sets by sudalairajkumar (CC BY-SA 4.0) and
+  debashis74017 (CC0). Option data used with permission, not shared.}
+  \note{Sources agree where they overlap: all 147,053 shared option closes identical
+  across two vendors' files. The rules for each stage were written in dated files
+  before the results; the appendix of the report lists them.}
+\end{frame}
+
+% 3 -------------------------------------------------------------------------
+\begin{frame}{Volatility remembers the path of past returns}
+  \vspace{-0.6em}
+  \[
+    \sigma_t = \beta_0 + \beta_1 \underbrace{\textstyle\sum_i K_1(\tau_i)\, r_{t-i}}_{R_1:\ \text{trend}}
+      + \beta_2 \sqrt{\underbrace{\textstyle\sum_i K_2(\tau_i)\, r_{t-i}^2}_{R_2:\ \text{storminess}}},
+    \qquad K_j(\tau) \propto (\tau + \delta_j)^{-\alpha_j}
+  \]
+  \vspace{-0.4em}
+  \centering
+  \includegraphics[width=0.68\textwidth]{fig_kernel}
+  \source{Guyon and Lekeufack (2023). Seven parameters, last 1,000 daily returns.
+  Weights shown for our US fit.}
+  \note{$\beta_1$ is negative: after a fall the trend term is negative, so volatility
+  rises, the leverage effect. A power law fades fast and then slowly: a return from a
+  month ago keeps about a fifth of today's weight.}
+\end{frame}
+
+% 4 -------------------------------------------------------------------------
+\begin{frame}{Our code reproduces the paper's US result: test $R^2$ 0.8625 against 0.855}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \centering\small
+      \tabfile{tab_us}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \begin{itemize}
+        \item S\&P~500 and the Cboe VIX; train 2000--2018, test 2019 to May 2022, as
+          in the paper.
+        \item The authors' own code on our data gives our numbers to four decimals.
+        \item ``Same as yesterday'' scores 0.928: it sees yesterday's VIX, the model
+          never does.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{The small gap to the paper comes from the data, not the method: the paper's
+  rounded parameters on our data score 0.8545.}
+\end{frame}
+
+% 5 -------------------------------------------------------------------------
+\begin{frame}{In India it beats HAR and GARCH on every target, but not HAR significantly}
+  \centering\small
+  \tabfile{tab_stage1}
+  \source{Out-of-sample $R^2$, Jan 2019 to Jul 2026, monthly walk-forward refits.
+  $p$: Diebold--Mariano, PDV against HAR, squared error, HAC errors.}
+  \note{From past Nifty returns alone, the model explains 81\% of India VIX's
+  day-to-day variation. Against GARCH the gain is significant in four of six realized
+  targets. Against HAR nowhere. Without COVID, HAR moves ahead at 21 days.}
+\end{frame}
+
+% 6 -------------------------------------------------------------------------
+\begin{frame}{India's own features add a little: Budget days, not RBI or expiry days}
+  \centering
+  \includegraphics[width=0.74\textwidth]{fig_event_days}
+  \begin{itemize}\small
+    \item Overnight gaps plus events pass a strict bar ($p<0.05/21$) in 4 of 21 tests,
+      all at 1 or 5 days; without Budget windows, none do.
+    \item SEBI's Nov 2024 rules: the link to past returns changed around that date, but
+      fake dates and the 2024 election weeks mean we cannot pin it on SEBI.
+  \end{itemize}
+  \note{Budget days moved 1.7 times the forecast. Gains are about one point of $R^2$.}
+\end{frame}
+
+% 7 -------------------------------------------------------------------------
+\begin{frame}{The unexplained part of India VIX is mostly a warning, not a fee}
+  \vspace{-0.5em}
+  \[
+    \log \text{RV}_{t,21} = a + b\,\log \widehat{\text{VIX}}_t + c\, e_t,
+    \qquad e_t = \log\frac{\text{VIX}_t}{\widehat{\text{VIX}}_t}
+  \]
+  \vspace{-0.6em}
+  \centering
+  \includegraphics[width=0.74\textwidth]{fig_residual_weight}
+  \par\small\raggedright
+  $c = 0.81$ at 21 days (95\% range 0.45 to 1.17): $c=0$ is rejected, $c=1$ is not.
+  The steady premium sits in the constant $a$, not in the residual.
+  \note{This is the answer to the main question. $c=0$ would be a pure fee, $c=1$
+  pure information. It holds with the best returns-based forecast as a control, without
+  COVID, and with one row a month. Out of sample the residual improves forecasts, but
+  at 21 days only borderline.}
+\end{frame}
+
+% 8 -------------------------------------------------------------------------
+\begin{frame}{Rules first: the trade was fixed before any option price was used}
+  \begin{itemize}
+    \item \textbf{Trade:} the day after each weekly expiry, sell an at-the-money Nifty
+      straddle; hedge delta at every close; close the day before expiry.
+    \item \textbf{Costs:} every dated Indian charge (STT, exchange and SEBI fees, stamp
+      duty, GST, brokerage), orders of 10 lots, and a bid-ask spread.
+    \item \textbf{Three versions on the same weeks:} sell every week; sell only when
+      the PDV residual is high; the same with a HAR residual.
+    \item \textbf{Scores:} Sharpe with a block-bootstrap range, drawdown, worst week,
+      and the P\&L split into theta, gamma, vega and the rest.
+  \end{itemize}
+  \bigskip
+  \small\color{quiet} Stage 3 predicts the residual signal should \emph{not} help: a
+  high residual means more movement ahead, which hurts a seller.
+  \note{The plan was a monthly straddle at VIX's 30 days; the first option data held
+  only weekly expiries, so the main test is weekly: 337 trades including COVID. STT
+  on option sales rose from 0.05\% to 0.15\% over the sample.}
+\end{frame}
+
+% 9 -------------------------------------------------------------------------
+\begin{frame}{The weekly straddle earns nothing after costs (Sharpe $-0.21$)}
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig_greek_split}
+  \begin{itemize}\small
+    \item $-2.18$ points a week over 337 weeks; Sharpe range $-0.81$ to $0.55$.
+    \item Selling only when the residual is high is worse ($-10.43$ a week), as Stage 3
+      predicts.
+  \end{itemize}
+  \note{The premium is there before costs, about 4 points a week on a 267-point
+  premium, but costs were 1.5 times that gain. The trade wins 60\% of weeks, yet the
+  worst 5\% of weeks lose more than all the others make.}
+\end{frame}
+
+% 10 ------------------------------------------------------------------------
+\begin{frame}{Monthly earns a little, but it could be luck, and real spreads shrink it}
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig_cumulative}
+  \begin{itemize}\small
+    \item Monthly: $+13.77$ points a month, Sharpe 0.27 (range $-0.17$ to $1.35$).
+    \item Measured bid-ask spreads, 2025--26: monthly gain falls from 14.51 to 5.22
+      points a month.
+  \end{itemize}
+  \note{Weekly spreads were narrower than we assumed, monthly ones wider. A version 2
+  chosen after seeing results earned more in a walk-forward test, but $p=0.30$; after
+  it we stopped adding variants.}
+\end{frame}
+
+% 11 ------------------------------------------------------------------------
+\begin{frame}{On 16 weeks the rules never saw, the weekly trade lost again}
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig_after_aug}
+  \begin{itemize}\small
+    \item Version 1: $-30.97$ points a week ($t=-0.85$). Hold to expiry, the best check
+      in sample: $-11.85$ ($t=-0.31$), so not confirmed.
+    \item In 4 weeks the held strike left the data's window; those days were priced
+      with Black-76 by a rule written first. Dropping them would flatter the seller.
+  \end{itemize}
+  \note{The new weeks are consistent with no edge. Rising implied volatility (9\% in
+  August to 15--18\% in November) and large October moves cost the seller.}
+\end{frame}
+
+% 12 ------------------------------------------------------------------------
+\begin{frame}{A bug once made the trade look break-even; we found it and reran everything}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lrr}
+        \toprule
+        Weekly trade & Before & After \\
+        \midrule
+        Weeks & 336 & 337 \\
+        Points per week & $+0.57$ & $-2.18$ \\
+        Sharpe & 0.10 & $-0.21$ \\
+        Maximum drawdown & 7.4\% & 10.6\% \\
+        Hold to expiry, Sharpe & 0.69 & 0.44 \\
+        \quad its 95\% range & 0.02 to 1.39 & $-0.25$ to 1.23 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.38\textwidth}\small
+      The option table kept only strikes within 10\% of spot. In March 2020 the held
+      strike left that range, so the worst COVID week was silently dropped.
+      \medskip
+
+      \textbf{Lesson:} investigate every trade that fails to run, not only results
+      that look too good.
+    \end{column}
+  \end{columns}
+  \note{Found on 10 December while checking why some monthly trades did not run. No
+  rule changed; the code had not followed the rules. Old numbers stay in the results
+  log.}
+\end{frame}
+
+% 13 ------------------------------------------------------------------------
+\begin{frame}{Answer: the extra fear is mostly information, and selling it does not pay}
+  \begin{itemize}
+    \item Indian volatility is path-dependent: past returns explain 81\% of India VIX.
+    \item The part they cannot explain is mostly a warning ($c=0.81$).
+    \item The fee is VIX's steady excess, and it is thinner than Indian costs.
+  \end{itemize}
+  \medskip
+  \textbf{Limits.} 337 weeks with one crash; spreads measured only for 2025--26;
+  margin not modelled; the SEBI test shows timing, not cause.
+  \medskip
+
+  \textbf{Next.} Paper-trade the monthly straddle; keep running the frozen rules on
+  new weeks; test whether the residual helps option buyers and risk managers.
+  \note{Close on the rigour: rules written first, a bug found and reported, a test on
+  data that did not exist when the rules were set.}
+\end{frame}
+
+% Backups -------------------------------------------------------------------
+\appendix
+\begin{frame}{Backup: every Stage 4 headline, after all costs}
+  \centering\footnotesize
+  \resizebox{0.92\textwidth}{!}{\tabfile{tab_stage4}}
+\end{frame}
+
+\begin{frame}{Backup: measured against assumed bid-ask spreads, 2025 to Jul 2026}
+  \centering\small
+  \tabfile{tab_spreads}
+  \bigskip
+  \begin{itemize}\small
+    \item Near-month future: median spread 3 points against the 1 assumed.
+    \item Rerun with half the measured spread: weekly $-0.18 \to -0.04$, monthly
+      $+14.51 \to +5.22$ points (2025--26).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: version 2, fixes chosen after seeing the results}
+  \begin{itemize}
+    \item A menu of 8 fixed in advance: hedge every close, band 0.25, band 0.5, or none;
+      exit early or hold to expiry.
+    \item Walk-forward choice: each week, the version with the best previous two
+      years.
+    \item 233 weeks from Jan 2022: $+7.48$ against version 1's $-1.15$ points a week;
+      difference $p=0.30$.
+    \item It chose ``no hedge'' in 203 weeks, which relies on within-week reversals
+      that were absent in 2010--2019.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: another kernel shape gives the same answers}
+  \begin{itemize}
+    \item Two exponentials instead of a power law: US test $R^2$ 0.869 (power law
+      0.8625).
+    \item Stage 1: the same ranking for all seven targets.
+    \item Stage 3: $c$ between 0.62 and 0.94 in all 18 versions; $c=0$ rejected at 21
+      and 5 days in every one. The 21-day out-of-sample gain becomes $p=0.057$.
+    \item Stage 4: the residual signal picks significantly \emph{worse} weeks
+      ($p=0.027$).
+  \end{itemize}
+\end{frame}
+
+\end{document}
