@@ -126,18 +126,18 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \note{The small gap to the paper comes from the data, not the method: the paper's
+  \note{The small gap to the paper is not from our method (most likely the data): the paper's
   rounded parameters on our data score 0.8545.}
 \end{frame}
 
 % 5 -------------------------------------------------------------------------
-\begin{frame}{In India it beats HAR and GARCH on every target, but not HAR significantly}
+\begin{frame}{In India it leads HAR and GARCH on $R^2$ everywhere, but not HAR significantly}
   \centering\small
   \tabfile{tab_stage1}
   \source{Out-of-sample $R^2$, Jan 2019 to Jul 2026, monthly walk-forward refits.
   $p$: Diebold--Mariano, PDV against HAR, squared error, HAC errors.}
   \note{From past Nifty returns alone, the model explains 81\% of India VIX's
-  day-to-day variation. Against GARCH the gain is significant in four of six realized
+  variation. Against GARCH the gain is significant in four of six realized
   targets. Against HAR nowhere. Without COVID, HAR moves ahead at 21 days.}
 \end{frame}
 
