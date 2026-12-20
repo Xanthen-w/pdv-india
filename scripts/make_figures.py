@@ -2,7 +2,8 @@
 
 Reads only reports/tables/*.csv and data/processed/*.parquet. Never refits or reruns
 anything, so drawing a figure cannot change a result. Writes PDFs to reports/figures/:
-fig_<name>.pdf for the report and fig_<name>_slide.pdf, the same chart without its title.
+fig_<name>.pdf for the report and fig_<name>_slide.pdf, the same chart without its title
+and with larger sans-serif text, to match the slides and stay readable on a projector.
 
 Run: uv run python scripts/make_figures.py
 """
@@ -12,6 +13,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.text
 import matplotlib.ticker
 import numpy as np
 import pandas as pd
@@ -32,6 +34,7 @@ BAD = "#c0504d"
 
 WIDE = (6.3, 3.0)  # full text width of the report
 NO_DATE = {"CreationDate": None}  # no timestamp, so an unchanged figure stays byte-identical
+SLIDE_TEXT = 1.15  # a slide shows the chart at about 80% of its size, next to 11 pt text
 
 plt.rcParams.update({
     "font.family": "serif",
@@ -50,15 +53,30 @@ plt.rcParams.update({
 })
 
 
-def save(fig, name: str) -> None:
+def save(fig, name: str, slide_fix=None) -> None:
     """Write the report version (with its finding as a title) and a slide version
     without the title, because on a slide the frame title already states the finding.
-    Both come from the same drawing, so they can differ only in the title."""
+    The slide version also uses larger sans-serif text. Both come from the same drawing,
+    so the data and marks are the same; only the lettering differs. `slide_fix`, if given,
+    moves lettering that the larger text would make collide (slide copy only)."""
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / f"{name}.pdf", metadata=NO_DATE)
+    ticks = set()
     for ax in fig.axes:
         for loc in ("left", "center", "right"):
             ax.set_title("", loc=loc)
+        for axis, which in ((ax.xaxis, "x"), (ax.yaxis, "y")):
+            labels = axis.get_ticklabels(which="both")
+            ticks.update(labels)
+            if labels:  # tick labels are redrawn from the axis settings, so set them there
+                ax.tick_params(axis=which, which="both", labelfontfamily="sans-serif",
+                               labelsize=labels[0].get_fontsize() * SLIDE_TEXT)
+    for text in fig.findobj(matplotlib.text.Text):
+        if text.get_text() and text not in ticks:
+            text.set_fontfamily("sans-serif")
+            text.set_fontsize(text.get_fontsize() * SLIDE_TEXT)
+    if slide_fix:
+        slide_fix(fig.axes[0])
     fig.savefig(OUT / f"{name}_slide.pdf", metadata=NO_DATE)
     plt.close(fig)
     print("wrote", OUT / f"{name}.pdf", "and", OUT / f"{name}_slide.pdf")
@@ -183,7 +201,7 @@ def greek_split() -> None:
             ha="right", color=QUIET, fontsize=8)
     ax.set_title("Time decay paid; Nifty's moves and rising volatility took most of it back;\ncosts turned the small gain into a loss",
                  loc="left")
-    save(fig, "fig_greek_split")
+    save(fig, "fig_greek_split", slide_fix=lambda a: a.tick_params(axis="x", labelsize=plt.rcParams["font.size"] * 1.1))
 
 
 def cumulative() -> None:
@@ -228,9 +246,14 @@ def after_aug() -> None:
     ax.bar(0, 0, color=ACCENT, label=f"held strike priced with Black-76 ({t.uses_fill.sum()} weeks: {filled:+.0f})")
     ax.bar(0, 0, color=GREY, label=f"all prices from Dhan ({(~t.uses_fill).sum()} weeks: {t.pnl[~t.uses_fill].sum():+.0f})")
     ax.legend(loc="lower left", fontsize=8)
+    ax.set_ylim(bottom=t.pnl.min() * 1.5)  # room for the legend under the lowest bar
     ax.set_title(f"On 16 weeks the rules never saw, the weekly trade lost {t.pnl.sum():+,.0f} points",
                  loc="left")
-    save(fig, "fig_after_aug")
+    def slide_fix(a):  # shorter legend labels, so the larger lettering clears the -369 bar
+        texts = a.get_legend().get_texts()
+        texts[0].set_text(f"Black-76 price ({t.uses_fill.sum()} weeks: {filled:+.0f})")
+        texts[1].set_text(f"Dhan prices ({(~t.uses_fill).sum()} weeks: {t.pnl[~t.uses_fill].sum():+.0f})")
+    save(fig, "fig_after_aug", slide_fix=slide_fix)
 
 
 # ---------- LaTeX tables, written from the same frozen tables ----------

@@ -24,15 +24,35 @@
 \setbeamercolor{structure}{fg=accent}
 \setbeamercolor{footline}{fg=quiet}
 \setbeamertemplate{itemize items}[circle]
+% Every slide title gets a short accent bar under it, the same mark as on the title page.
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.27cm}%
+  \begin{beamercolorbox}[leftskip=0.3cm,rightskip=0.3cm,wd=\paperwidth]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle\par\nointerlineskip
+    \vspace{0.3em}{\color{accent}\rule{1.4cm}{2pt}}\par
+  \end{beamercolorbox}\vspace{0.03cm}}
 \setbeamertemplate{footline}{%
   \hfill\usebeamerfont{footline}\usebeamercolor[fg]{footline}%
   \scriptsize\insertframenumber\hspace{1.2em}\vspace{0.8em}}
+\setbeamertemplate{title page}{%
+  \vspace*{1.6cm}
+  {\color{accent}\rule{1.8cm}{3pt}}\par\vspace{0.8em}
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+  \vspace{0.5em}
+  {\large\color{quiet}\insertsubtitle\par}
+  \vfill
+  {\textbf{\insertauthor}\par}\vspace{0.2em}
+  {\small\color{quiet}\insertinstitute\par}
+  {\small\color{quiet}\insertdate\par}
+  \vspace*{0.9cm}}
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
 \newcommand{\source}[1]{\par\vfill{\scriptsize\color{quiet}#1}}
 
 \title{Is India VIX's extra fear a warning or a fee?}
 \subtitle{Path-dependent volatility on Nifty and Bank Nifty, and a test of selling it}
 \author{Shivank Arya}
-\date{December 2026}
+\institute{Finance Club, IIT Roorkee}
+\date{20 December 2026}
 
 \begin{document}
 
@@ -269,18 +289,36 @@
 
 % 13 ------------------------------------------------------------------------
 \begin{frame}{Answer: the extra fear is mostly information, and selling it does not pay}
-  \begin{itemize}
-    \item Indian volatility is path-dependent: past returns explain 81\% of India VIX.
-    \item The part they cannot explain is mostly a warning ($c=0.81$).
-    \item The fee is VIX's steady excess, and it is thinner than Indian costs.
-  \end{itemize}
-  \medskip
-  \textbf{Limits.} 337 weeks with one crash; spreads measured only for 2025--26;
-  margin not modelled; the SEBI test shows timing, not cause.
-  \medskip
-
-  \textbf{Next.} Paper-trade the monthly straddle; keep running the frozen rules on
-  new weeks; test whether the residual helps option buyers and risk managers.
+  \vspace{0.6em}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      {\Huge\bfseries\color{accent}81\%}\par\vspace{0.3em}
+      \small of India VIX's variation is explained by past Nifty returns alone:
+      volatility is path-dependent.
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      {\Huge\bfseries\color{accent}0.81}\par\vspace{0.3em}
+      \small of the unexplained part shows up in later movement: it is mostly a
+      warning, not a fee.
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      {\Huge\bfseries\color{accent}\textminus2.18}\par\vspace{0.3em}
+      \small points a week for the hedged weekly straddle after costs: the steady
+      fee is thinner than Indian costs.
+    \end{column}
+  \end{columns}
+  \vfill
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}\small
+      \textbf{Limits.} 337 weeks with one crash; spreads measured only for 2025--26;
+      margin not modelled; the SEBI test shows timing, not cause.
+    \end{column}
+    \begin{column}{0.47\textwidth}\small
+      \textbf{Next.} Paper-trade the monthly straddle; keep running the frozen rules
+      on new weeks; test whether the residual helps option buyers and risk managers.
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
   \note{Close on the rigour: rules written first, a bug found and reported, a test on
   data that did not exist when the rules were set.}
 \end{frame}

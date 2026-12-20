@@ -36,7 +36,20 @@ shows the effect. The bug had turned a losing trade into a break-even one, and i
 made ``hold to expiry'' look significant. The lesson we took is to investigate any
 trade that does not run, not only results that look too good.
 
-\begin{table}[t]
+\paragraph{What was decided after seeing results.} Some choices came after results,
+and we label them wherever they appear:
+\begin{itemize}
+  \item the Budget-free check in Stage~2;
+  \item the election-weeks check of the SEBI test;
+  \item the version 2 menu;
+  \item three amendments to the monthly rules, each found by investigating months
+    that did not run and each making the result worse or no better (the first
+    monthly run showed $+27.69$ points a month).
+\end{itemize}
+On 10 December we decided to add no more strategy variants. New data was used only
+for the test written in advance.
+
+\begin{table}[h]
   \centering
   \small
   \caption{The strike-filter bug: weekly results before and after the fix (from the
@@ -56,16 +69,3 @@ trade that does not run, not only results that look too good.
     \bottomrule
   \end{tabular}
 \end{table}
-
-\paragraph{What was decided after seeing results.} Some choices came after results,
-and we label them wherever they appear:
-\begin{itemize}
-  \item the Budget-free check in Stage~2;
-  \item the election-weeks check of the SEBI test;
-  \item the version 2 menu;
-  \item three amendments to the monthly rules, each found by investigating months
-    that did not run and each making the result worse or no better (the first
-    monthly run showed $+27.69$ points a month).
-\end{itemize}
-On 10 December we decided to add no more strategy variants. New data was used only
-for the test written in advance.
