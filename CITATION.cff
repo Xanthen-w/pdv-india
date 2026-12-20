@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Is India VIX's Extra Fear Information or a Fee? Path-dependent volatility on Nifty and Bank Nifty"
+authors:
+  - family-names: Arya
+    given-names: Shivank
+    affiliation: "Finance Club, IIT Roorkee"
+version: 1.0.0
+date-released: 2026-12-20
+license: MIT
+type: software
+references:
+  - type: article
+    title: "Volatility is (mostly) path-dependent"
+    authors:
+      - family-names: Guyon
+        given-names: Julien
+      - family-names: Lekeufack
+        given-names: Jordan
+    journal: Quantitative Finance
+    volume: 23
+    issue: 9
+    start: 1221
+    end: 1258
+    year: 2023
+    doi: 10.1080/14697688.2023.2221281

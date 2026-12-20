@@ -1,0 +1,33 @@
+% Stage 2: Indian features
+\section{Stage 2: Indian features}
+\label{sec:stage2}
+
+\textbf{Overnight gaps and scheduled events help short-horizon forecasts a little.
+Budget days are the one clear event effect. Volatility's link to past returns
+changed around SEBI's 2024 rules, but we cannot pin the change on SEBI.}
+
+We added two kinds of input to the PDV model: the trend and storminess of overnight
+returns alone, and the known events in the forecast window (RBI policy days, Budget
+days, and for short horizons expiry days). Each event date counts only once it was
+publicly known. A larger model counts as better only if its out-of-sample $R^2$ rises
+\emph{and} its Clark--West $p$-value is below $0.05/21 = 0.0024$, a Bonferroni
+correction for 7 targets times 3 larger models.
+
+\paragraph{Result.} The model with both additions passes in 4 of the 21 tests, all
+at 1 and 5 days (for example Nifty 1 day, $R^2$ 0.495 to 0.504, $p=0.0006$). Neither
+addition passes alone, and the gains are about one point of $R^2$: real but small. At
+21 days the gap inputs \emph{lower} $R^2$ (Nifty 0.270 to 0.237), and for India VIX
+no addition passes. In a check chosen after seeing the results, leaving out every
+window that contains a Budget day shrinks all four gains below the bar, so the event
+gain is mostly the Budget. On Budget days Nifty moved 1.7 times the forecast (10
+days), while RBI policy and expiry days looked like ordinary days.
+
+\paragraph{SEBI's rules of November 2024.} From 20 November 2024 SEBI limited weekly
+expiries to one index per exchange and raised contract sizes. A Wald test with HAC
+errors, using 20 months on each side, rejects ``no change'' in the model's
+coefficients for all five targets tried. But a date chosen at random can also show a
+change: on 78 fake dates from October 2016 to March 2023, between 1\% and 12\% gave a
+larger statistic, depending on the target. Part of the change comes from the 2024
+election weeks. The level of volatility did not shift; the weight on past storminess
+rose. So something changed around November 2024, most clearly for Nifty 1 day, but
+the test shows timing, not cause.

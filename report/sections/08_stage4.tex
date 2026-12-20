@@ -1,0 +1,105 @@
+% Stage 4: can a trader collect it?
+\section{Stage 4: can a trader collect it?}
+\label{sec:stage4}
+
+\textbf{No, not reliably. A delta-hedged weekly straddle lost a little after costs,
+and selling only when the residual was high lost more. A monthly straddle earned a
+little, but not clearly more than luck allows. On 16 weeks the rules never saw, the
+weekly trade lost again.}
+
+\paragraph{The trade, fixed in advance.} Before any option price entered a backtest,
+we wrote down the following rules.
+\begin{itemize}
+  \item \textbf{Entry and exit.} At the close of each weekly expiry day the signal is
+    read. At the next trading day's close we sell one at-the-money straddle (a call
+    and a put at the strike nearest the forward) in the new nearest weekly expiry,
+    and we close it at the close of the day before expiry.
+  \item \textbf{Hedge.} At each close, trade the Nifty future to bring total delta to
+    zero, priced at the put--call parity forward.
+  \item \textbf{Costs.} One unit of Nifty, traded in orders of 10 lots, paying every
+    dated Indian charge (STT, exchange and SEBI fees, stamp duty, GST, Rs~20 per
+    order). Half of an assumed bid-ask spread, the larger of 0.5 points and 1\% of
+    the option price, is paid on each trade.
+  \item \textbf{Three versions on the same weeks.} Sell every week; sell only when
+    the PDV residual is above its past median; the same with a HAR residual.
+\end{itemize}
+Options are priced with Black-76 \citep{black1976}. The approved plan sold a
+\emph{monthly} straddle, matching India VIX's 30 days, but the first option data held
+only the nearest weekly expiry. The main test therefore became weekly, with 337
+trades from January 2020 to July 2026, and the monthly trade was run when all-expiry
+data arrived. Sharpe ratios are in yearly terms, with 95\% ranges from a block
+bootstrap.
+
+\begin{table}[ht]
+  \centering
+  \small
+  \caption{Stage 4 results after all costs. Points of Nifty per week or month for one
+    unit; Sharpe in yearly terms, with 95\% block-bootstrap ranges.}
+  \label{tab:stage4}
+  \tabfile{tab_stage4}
+\end{table}
+
+\paragraph{The weekly result.} Selling every week earned $-2.18$ points a week,
+$-0.020\%$ of Nifty: a Sharpe ratio of $-0.21$, with a 95\% range of $-0.81$ to
+$0.55$ (Table~\ref{tab:stage4}). The maximum drawdown was 10.6\% of spot. The trade
+made money in 60\% of weeks, but the worst 5\% of weeks lost 5,941 points, more than
+the other 320 weeks made (5,206). That is the classic profile of selling insurance.
+
+\paragraph{The signal makes it worse.} Selling only when the PDV residual is high
+earned $-10.43$ points a week (149 weeks traded), and the HAR version $-16.59$ (102
+weeks). This is what Stage~3 predicts: a high residual is mostly information, so it
+marks weeks when Nifty will move more, which is bad for a seller.
+
+\paragraph{Where the money went.} Figure~\ref{fig:greek_split} splits each day's
+P\&L into delta, gamma, theta (time decay), vega (changes in implied volatility) and
+an unexplained rest, summed over the 337 weeks. Time decay earned $+35{,}988$ points,
+and gamma, the cost of Nifty actually moving, took back $-31{,}553$. After vega and
+the rest, $+1{,}382$ points remain before costs, about 4 points a week on an average
+premium of 267. Costs took $2{,}117$ points, 1.5 times the gain, and the hedge was
+46\% of them. So the premium is there before costs, but it is thin, and Indian costs
+are larger than it.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{fig_greek_split}
+  \caption{Where the weekly straddle's P\&L went, summed over 337 weeks (points of
+    Nifty, one unit). The parts add up to the gain before costs.}
+  \label{fig:greek_split}
+\end{figure}
+
+\paragraph{Checks.} Each check was fixed with the rules. With twice the assumed
+spread the trade earns $-5.43$ a week, and with one lot per order $-5.33$. Without
+February to June 2020 it earns $-1.42$. Holding to expiry earns $+10.31$ (Sharpe
+0.44, range $-0.25$ to $1.23$), and dropping the hedge $+14.45$, but with a worst
+week of $-9.0\%$. That looked too good, so we investigated. In 2020--2026 Nifty tended
+to reverse within the week: the squared net move was 0.83 of the sum of squared daily
+moves, against 1.09 in 2010--2019. A daily hedger paid for moves that undid
+themselves. This is a feature of the sample, not a rule to rely on.
+
+\paragraph{The monthly straddle and measured spreads.} Under rules written before any
+monthly price was processed, we sold the at-the-money straddle in the next monthly
+expiry, hedged daily with the real future where it exists, and exited five trading
+days before expiry. Over 77 months it earned $+13.77$ points a month (0.10\% of
+spot), a Sharpe of 0.27 (range $-0.17$ to $1.35$); costs took 52\% of its gain
+before costs, against 153\% for the weekly trade. The signal again did not help.
+Tick quotes for 2025 to July 2026 then tested the spread assumption. Weekly option
+spreads were narrower than assumed (a median of 0.57 points against 1.31), but
+monthly option spreads were wider (4.75 against 3.25), and the near-month future's
+was 3 points against the 1 assumed. With half the measured spread, the monthly result
+for 2025--26 falls from $+14.51$ to $+5.22$ points a month, while the weekly one
+barely moves. The monthly gain is smaller than Table~\ref{tab:stage4} suggests.
+
+\paragraph{Version 2.} After seeing version 1, we fixed in advance a menu of eight
+hedge and exit variants. A walk-forward choice that each week trades the variant with
+the best average over the previous two years earned $+7.48$ points a week from 2022,
+against $-1.15$ for version 1 on the same weeks. The difference is not significant
+($p=0.30$), and the choice was ``no hedge'' in 203 of 233 weeks. On 10 December we
+decided to add no more variants.
+
+\paragraph{The 16 weeks the rules never saw.} The last test uses option prices that
+arrived on 11 December, after every rule above was fixed: 16 weeks entered between
+19 August and 2 December 2026. Version 1 lost $-30.97$ points a week ($t=-0.85$) and
+holding to expiry $-11.85$ ($t=-0.31$), as implied volatility rose from about 9\% to
+15--18\% and October and November had large moves. Sixteen weeks cannot reject a
+small edge or none, but they give no support to one: the hold-to-expiry gain seen in
+sample is not confirmed.

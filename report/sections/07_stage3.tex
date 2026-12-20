@@ -1,0 +1,71 @@
+% Stage 3: information or premium?
+\section{Stage 3: information or premium?}
+\label{sec:stage3}
+
+\textbf{Mostly information. When India VIX is higher than past returns explain,
+Nifty does go on to move more: about 0.8 of the extra shows up in later volatility.
+The steady premium sits in VIX's average level, not in its day-to-day surprises.}
+
+\paragraph{The residual.} For each day of the test period we define
+\begin{equation}
+  e_t = \log \frac{\text{VIX}_t}{\widehat{\text{VIX}}_t},
+  \label{eq:residual}
+\end{equation}
+where $\widehat{\text{VIX}}_t$ is the Stage~1 walk-forward PDV forecast. It uses
+returns up to day $t$ only, so $e_t$ is known at that day's close. Over 1,880 days it
+averages $-0.04$ with a spread of 0.15, and it fades with a half-life of 12.6 trading
+days. Its daily change is unrelated to the day's return (correlation 0.03). So the
+residual moves for its own reasons, which is what we would expect of news the option
+market sees and past prices do not.
+
+\paragraph{The fair test.} Regressing the gap between VIX and later realized
+volatility on the residual would be circular: VIX sits on both sides, so the two
+would move together even if the residual meant nothing. We use instead
+\begin{equation}
+  \log \text{RV}_{t,21} = a + b \log \widehat{\text{VIX}}_t + c\, e_t + \varepsilon_t .
+  \label{eq:fair}
+\end{equation}
+Since $\log \text{VIX}_t = \log \widehat{\text{VIX}}_t + e_t$, this splits VIX into
+the part past returns explain, with weight $b$, and the rest, with weight $c$. If
+$c=0$, none of the residual shows up in later movement: it is a pure premium. If
+$c=1$, all of it does: it is pure information. Standard errors are Newey--West with
+42 lags, since neighbouring 21-day windows overlap. The test and what would count as
+each answer were written down before any Stage~3 number was seen.
+
+\paragraph{Result.} $b=0.86$ and $c=0.81$, with a 95\% range of 0.45 to 1.17. The
+test rejects $c=0$ at $p<0.0001$, but not $c=1$ ($p=0.31$). Each 0.1 of residual
+raises later volatility by about 8\%. Figure~\ref{fig:residual_weight} shows that the
+answer holds in the checks: with the Stage~1 PDV forecast of 21-day volatility as a
+control ($c=0.78$), without the COVID months (0.73), with one row a month so that
+windows barely overlap (0.89), and at 5 days (0.85). Only at 1 day is $c=1$ rejected
+($c=0.71$, $p=0.011$), so at the shortest horizon part of the residual does look like
+premium.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{fig_residual_weight}
+  \caption{Weight $c$ on the India VIX residual in equation~\eqref{eq:fair}, with 95\%
+    ranges, at three horizons and in three versions. 0 would mean pure premium, 1
+    pure information.}
+  \label{fig:residual_weight}
+\end{figure}
+
+\paragraph{Out of sample.} Does the residual help a forecaster who did not know these
+results? From January 2021 we refit each month, on earlier rows only, a model with the
+PDV volatility forecast alone and one that adds the residual. Adding it raises
+out-of-sample $R^2$ at 21 days from 0.060 to 0.196 (Clark--West $p=0.032$), at 5 days
+from 0.288 to 0.385 ($p=0.011$) and at 1 day from 0.291 to 0.327 ($p=0.004$). The
+21-day gain is the weakest: its baseline is weak, and with another kernel shape it is
+not significant ($p=0.057$; Section~\ref{sec:robustness}). A result against our own
+model: from 2021, India VIX alone, rescaled, forecasts 21-day volatility better than
+anything built from past returns ($R^2$ 0.359).
+
+\paragraph{What this means.} Under the rules we wrote first, the answer is
+\emph{information}, though $c$ is below 1 in every estimate, so a small part may be
+premium. How does this fit with India VIX sitting above later volatility on 85\% of
+days? The steady premium sits in the constant $a$, not in the residual. VIX is too
+high on almost every day, by a similar amount, and a seller collects that whatever
+the residual says. The residual tells you when VIX is \emph{more} too high than
+usual, and that extra mostly turns into real movement. A seller who sells only when
+the residual is high therefore buys extra risk, not extra premium. Stage~4 tests
+both ideas with real option prices.

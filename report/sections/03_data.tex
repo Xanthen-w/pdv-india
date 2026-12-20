@@ -2,90 +2,26 @@
 \section{Data}
 \label{sec:data}
 
-Table~\ref{tab:data} lists every source. The main sample ends on 31 July 2026, a
-date fixed before any test was run. Data after it is used only for the final trading
-check in Section~\ref{sec:stage4}.
+The main sample ends on 31 July 2026, a date fixed before any test was run. Data
+after it is used only for the final trading check. The repository's
+\texttt{DATA.md} lists every file, its period and how it was cleaned.
 
-\begin{table}[t]
-  \centering
-  \small
-  \caption{Data sources, periods and uses.}
-  \label{tab:data}
-  \begin{tabular}{*{4}{>{\raggedright\arraybackslash}p{3.45cm}}}
-    \toprule
-    Data & Source & Period & Used for \\
-    \midrule
-    Nifty, Bank Nifty and India VIX, daily
-      & NSE website; two Kaggle sets$^{a}$
-      & Nifty from 1990, Bank Nifty from 2000, VIX from 2009
-      & Model inputs (returns), India VIX target \\
-    Nifty and Bank Nifty, 1-minute
-      & Kaggle$^{b}$
-      & Jan 2015 to May 2026
-      & Realized volatility (5-minute returns) \\
-    Nifty weekly options and spot, 1-minute
-      & Commercial vendor files, shared privately
-      & Jan 2020 to Aug 2026
-      & Weekly straddle \\
-    Nifty options (all expiries) and futures, 1-minute
-      & Same vendor
-      & Jan 2020 to Dec 2024 (futures from 2023)
-      & Monthly straddle \\
-    Nifty options and futures, tick, with best bid and ask
-      & Same vendor
-      & Jan 2025 to Jul 2026
-      & Monthly straddle, measured spreads \\
-    Nifty weekly options, 1-minute
-      & Dhan broker API, shared as files
-      & Jul to Dec 2026
-      & The 16 weeks after the main sample \\
-    91-day Treasury Bill auctions
-      & Reserve Bank of India
-      & 1993 to Dec 2026
-      & Interest rate in option pricing \\
-    S\&P 500 and Cboe VIX, daily
-      & skfolio package; Cboe website
-      & 1990 to 2022
-      & Check against the paper only \\
-    \bottomrule
-  \end{tabular}
-
-  \smallskip
-  \parbox{\textwidth}{\footnotesize
-    $^{a}$ ``Nifty Indices Dataset'' by sudalairajkumar (CC BY-SA 4.0) and ``NSE --
-    Nifty 50 Index Minute data'' by debashis74017 (CC0). We cleaned and combined
-    them with NSE's own files.
-    $^{b}$ The second of these sets.
-    All option data is used with permission and is not redistributed.}
-\end{table}
-
-\paragraph{Daily prices.} For each day we take NSE's own file first, then the older
-Kaggle set, then the newer one. In 2015, where all three overlap, NSE and the older
-set never differ by more than 0.05\%. The newer set has wrong closes on 9 days, which
-this order skips. Two days with a zero India VIX close in NSE's file (12 February and
-30 March 2021) take the newer set's value, which agrees with the next day's open.
-India VIX starts on 2 March 2009. Its earliest months could not be checked, so the
-VIX tests are repeated with training from July 2010.
-
-\paragraph{Realized volatility.} A day's variance is the squared overnight move
+\paragraph{Prices and volatility.} Daily Nifty (from 1990), Bank Nifty (from 2000)
+and India VIX (from 2009) come from NSE's website, with gaps filled from two Kaggle
+sets: ``Nifty Indices Dataset'' by sudalairajkumar (CC BY-SA 4.0) and ``NSE -- Nifty
+50 Index Minute data'' by debashis74017 (CC0). The second also gives 1-minute bars
+from January 2015 to May 2026. A day's variance is the squared overnight move
 (previous close to 9:15 open) plus the sum of squared 5-minute returns while the
-market is open. The overnight move matters: it carries 40\% of Nifty's variance
-and 35\% of Bank Nifty's. A day counts as a 5-minute day only if it has at least
-320 of its 375 one-minute bars. The 17 days that fail, and every day from 15 May
-2026, use the \citet{garman1980} range estimator instead. On days with both, the two
-agree closely (Nifty range variance is 1.03 times the 5-minute variance;
-correlation of the volatilities 0.97).
+market is open. The overnight move matters: it carries 40\% of Nifty's variance and
+35\% of Bank Nifty's. Days without full minute data, and every day from 15 May 2026,
+use the \citet{garman1980} range estimator instead; where both exist, the two
+volatilities have a correlation of 0.97.
 
-\paragraph{Option prices.} Option data comes from four sets of files. Where they
-overlap they agree: the 1-minute all-expiry files match the weekly files on all
-147,053 shared closes, and the Dhan files match on the daily Nifty close for all
-108 shared days. Dhan's option closes are one minute earlier than the others, since
-its files stop at 15:29. They are identical in 57\% of rows, and the 90th-percentile
-gap is 0.45 points. The tick files also hold the best bid and ask, which lets us
-measure trading spreads instead of assuming them (Section~\ref{sec:stage4}).
-
-\paragraph{Rates and costs.} Option prices use the yield of the latest 91-day
-Treasury Bill auction before each day. Costs follow the official rates in force on
-each date: securities transaction tax (STT), exchange and SEBI fees, stamp duty, GST
-and brokerage. Lot sizes follow NSE's changes. Each rate and its source is in the
-appendix.
+\paragraph{Options, rates and costs.} Nifty option prices from January 2020 to
+August 2026 come from commercial vendor files: 1-minute bars for the weekly and for
+all expiries, and tick data with the best bid and ask from 2025. Dhan broker files
+cover July to December 2026. All are used with permission and not redistributed, and
+where the sets overlap they agree. Option prices use the latest 91-day Treasury Bill
+yield. Costs follow the official rates in force on each date: securities transaction
+tax (STT), exchange and SEBI fees, stamp duty, GST and brokerage. Lot sizes follow
+NSE's changes. Each rate and its source is in the repository.

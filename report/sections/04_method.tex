@@ -16,84 +16,57 @@ Let $r_t$ be the simple daily return of the index on day $t$. The PDV model of
 \end{equation}
 where $\tau_i = i\,\Delta t$ is the age of a return in years, $\Delta t = 1/252$, and
 the sums run over the last 1,000 returns including today's. $R_1$ is a weighted
-\emph{trend}: after a fall it is negative, and since $\beta_1<0$ the forecast rises.
-This is the leverage effect, where volatility rises more after falls than after
-rises. $R_2$ is a weighted \emph{storminess}: the recent size of moves, whatever their
-sign. Each kernel is a time-shifted power law,
+\emph{trend}: after a fall it is negative, and since $\beta_1<0$ the forecast rises
+(the leverage effect). $R_2$ is a weighted \emph{storminess}: the recent size of
+moves, whatever their sign. Each kernel is a time-shifted power law,
 \begin{equation}
   K_j(\tau) = \frac{(\tau + \delta_j)^{-\alpha_j}}{Z_j}, \qquad
-  Z_j \text{ such that } \sum_{i=0}^{999} K_j(\tau_i)\,\Delta t = 1 .
+  Z_j \text{ such that } \sum_{i=0}^{999} K_j(\tau_i)\,\Delta t = 1 ,
   \label{eq:kernel}
 \end{equation}
-With this scaling $\sqrt{R_2}$ is a volatility in yearly terms. A power law fades
-quickly at first and then slowly, so returns from months ago still count a little
-(Figure~\ref{fig:kernel}). The model has seven parameters:
-$\beta_0,\beta_1,\beta_2,\alpha_1,\delta_1,\alpha_2,\delta_2$. For any
-$(\alpha_j,\delta_j)$ the $\beta$s follow from ordinary least squares, so we search
-over the four kernel parameters by non-linear least squares on volatility. We start
-from four points and keep the best fit; in every check all four reached the same
-answer. A two-exponential kernel, the paper's alternative, is our robustness check
-(Section~\ref{sec:robustness}).
+so $\sqrt{R_2}$ is a volatility in yearly terms, and returns from months ago still
+count a little. For any $(\alpha_j,\delta_j)$ the $\beta$s follow from ordinary least
+squares, so we search over the four kernel parameters by non-linear least squares,
+from four starting points.
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\textwidth]{fig_kernel}
-  \caption{How much a past day's return counts, relative to today's, in our fit of
-    the paper's US model ($\alpha_1=1.13$, $\delta_1=5.6$ trading days;
-    $\alpha_2=1.58$, $\delta_2=12.7$ trading days). A return from one month ago
-    keeps 17\% (trend) and 21\% (storminess) of today's weight.}
-  \label{fig:kernel}
-\end{figure}
+\subsection{Targets and benchmarks}
 
-\subsection{Targets}
-
-\paragraph{Implied volatility.} India VIX at the close of day $t$, predicted from
+The \textbf{implied} target is India VIX at the close of day $t$, predicted from
 returns up to and including day $t$. India VIX is built from Nifty options, so it is
-paired with Nifty only.
-
-\paragraph{Realized volatility.} For horizon $h \in \{1, 5, 21\}$ trading days,
+paired with Nifty only. The \textbf{realized} target for horizon
+$h \in \{1, 5, 21\}$ trading days is
 \begin{equation}
   \text{RV}_{t,h} = \sqrt{\frac{252}{h} \sum_{j=1}^{h} v_{t+j}},
   \label{eq:rv}
 \end{equation}
-where $v_{t+j}$ is the total variance of day $t+j$, overnight move included
-(Section~\ref{sec:data}). The window starts on the day \emph{after} the forecast, so
-the target never overlaps the inputs. Twenty-one trading days matches India VIX's
-30 calendar days, and 5 days matches a weekly option.
+where $v_{t+j}$ is the total variance of day $t+j$, overnight move included. The
+window starts on the day \emph{after} the forecast, so the target never overlaps the
+inputs. Twenty-one days matches India VIX's 30 calendar days, and 5 days a weekly
+option.
 
-\subsection{Benchmarks}
-
-A new model should beat the standard ones, not only a constant.
-\begin{itemize}
-  \item \textbf{HAR} \citep{corsi2009}: a linear regression on the square roots of
-    the last 1, 5 and 22 days' average variance.
-  \item \textbf{GARCH(1,1)} \citep{bollerslev1986}, fitted on daily returns from
-    2000; the forecast is the average predicted variance over the next $h$ days.
-  \item \textbf{Same as yesterday}: for India VIX, yesterday's VIX; for realized
-    volatility, the last $h$ days' own volatility. This is the bar a forecast must
-    clear to be useful at all.
-\end{itemize}
-For India VIX, HAR and GARCH are fitted to VIX using the same inputs. Note that
-``same as yesterday'' sees yesterday's VIX, which no other model does.
+The benchmarks are HAR \citep{corsi2009}, a regression on the volatility of the last
+1, 5 and 22 days; GARCH(1,1) \citep{bollerslev1986}; and \textbf{same as
+yesterday}, which is yesterday's VIX, or the last $h$ days' own volatility. ``Same as yesterday'' sees
+yesterday's VIX, which no other model does.
 
 \subsection{Testing}
 
-\paragraph{Walk-forward only.} The test period is 1 January 2019 to 31 July 2026.
-At the start of each month every model is refitted on all earlier rows. A row enters
-training only if its target was known by the last trading day of the previous month,
-so a 21-day target cannot leak future returns into the fit. To check that no
-forecast looks ahead, we scrambled every price after a cut-off date and confirmed
-that no earlier forecast changed. This test is part of the automated test suite.
+The test period is 1 January 2019 to 31 July 2026. At the start of each month every
+model is refitted on earlier rows whose target was already known, so a 21-day target
+cannot leak future returns into the fit. An automated test scrambles every price
+after a cut-off date and confirms that no earlier forecast changes. We report
+out-of-sample $R^2 = 1 - \sum (y-f)^2 / \sum (y-\bar y)^2$, RMSE, and QLIKE on
+variance, which ranks forecasts fairly even though realized volatility is a noisy
+measure \citep{patton2011}. Forecasts are compared with the Diebold--Mariano test
+\citep{diebold1995, harvey1997}, using Newey--West errors \citep{newey1987} with
+$\max(21, 2h)$ lags because neighbouring targets overlap, and with the Clark--West
+test \citep{clark2007} when a larger model nests a smaller one.
 
-\paragraph{Scores.} We report out-of-sample $R^2 = 1 - \sum (y-f)^2 / \sum (y-\bar y)^2$,
-where $\bar y$ is the average over the test period (as in the paper), and RMSE on
-volatility. We also report QLIKE on variance, $y^2/f^2 - \ln(y^2/f^2) - 1$. QLIKE
-gives a fair ranking even though realized volatility is only a noisy measure of the
-true one \citep{patton2011}.
-
-\paragraph{Significance.} Two forecasts are compared with the Diebold--Mariano test
-\citep{diebold1995}, with the small-sample correction of \citet{harvey1997}. Its
-standard errors are Newey--West \citep{newey1987} with $\max(21, 2h)$ lags, because
-targets on neighbouring days share most of their window. When a larger model nests
-a smaller one, we use the Clark--West test \citep{clark2007}. We run many tests, so
-a single $p$-value just under 0.05 is treated as weak evidence.
+\paragraph{Check against the paper.} On artificial data our code and the authors'
+published code give the same $R^2$ to five decimals. Refitting the paper's US model
+(S\&P~500 and Cboe VIX, training 2000 to 2018, test January 2019 to May 2022) gives a
+test $R^2$ of 0.8625 against the paper's 0.855, with every parameter close, and the
+authors' code on our data gives the same numbers. On those dates ``same as yesterday''
+scores 0.928, higher than the model. That is no failure: the model sees only past
+returns, never past VIX. The paper's claim is that past returns alone explain most of
+the VIX, and this is what we test on India.

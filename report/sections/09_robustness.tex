@@ -1,0 +1,55 @@
+% Robustness and honesty
+\section{Robustness and honesty}
+\label{sec:robustness}
+
+\paragraph{Another kernel shape.} The paper's alternative kernel, a mix of a fast and
+a slow exponential, was run under rules written beforehand. It scores 0.869 in the US
+check, leaves the Stage~1 ranking unchanged for all seven targets, and keeps $c$
+between 0.62 and 0.94 in all 18 Stage~3 versions, with $c=0$ still rejected at 21 and
+5 days. The 21-day out-of-sample gain is no longer significant ($p=0.057$). The
+answers depend on volatility depending on the past path, not on the kernel shape.
+
+\paragraph{COVID and look-ahead.} The crash of February to June 2020 carries much of
+the evidence, so each main result is given with and without it. Automated tests
+scramble all prices after a date and check that no earlier forecast, feature or target
+changes, that realized-volatility targets use only later days, and that event dates
+count only once known. All 155 tests pass. From public data alone, a fresh copy of the
+repository rebuilds the US check and Stages 1 to 3 byte for byte.
+
+\paragraph{A bug that flattered the trade.} While checking why some monthly trades
+had not run, we found that the weekly option table kept only strikes within 10\% of
+spot. In March 2020 Nifty fell so far that the held strike left that range. The week
+of 13--18 March 2020 had no exit price and was silently dropped. In the next week,
+two days had no price, so the hedge was not adjusted during the rebound. No rule had
+changed, but the code did not follow the rules. We widened the filter to 50\%, reran
+every Stage~4 number and kept the old ones in the results log. Table~\ref{tab:bug}
+shows the effect. The bug had turned a losing trade into a break-even one, and it had
+made ``hold to expiry'' look significant. The lesson we took is to investigate any
+trade that does not run, not only results that look too good.
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{The strike-filter bug: weekly results before and after the fix (from the
+    results log).}
+  \label{tab:bug}
+  \begin{tabular}{lrr}
+    \toprule
+    & Before the fix & After the fix \\
+    \midrule
+    Weeks in the main sample & 336 & 337 \\
+    Every week, points per week & $+0.57$ & $-2.18$ \\
+    Every week, Sharpe (95\% range) & 0.10 ($-0.55$, 0.79) & $-0.21$ ($-0.81$, 0.55) \\
+    Every week, maximum drawdown & 7.4\% & 10.6\% \\
+    Timing test $p$, PDV signal & 0.77 & 0.17 \\
+    Hold to expiry, points per week & $+13.08$ & $+10.31$ \\
+    Hold to expiry, Sharpe (95\% range) & 0.69 (0.02, 1.39) & 0.44 ($-0.25$, 1.23) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{What was decided after seeing results.} Four things: the Budget-free check
+in Stage~2, the election-weeks check of the SEBI test, the version 2 menu, and three
+amendments to the monthly rules, each making the result worse or no better (the first
+monthly run showed $+27.69$ points a month). On 10 December we decided to add no more
+strategy variants.

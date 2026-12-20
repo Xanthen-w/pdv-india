@@ -1,7 +1,10 @@
 [project]
 name = "pdv-india"
-version = "0.1.0"
-description = "Path-dependent volatility on Nifty and Bank Nifty"
+version = "1.0.0"
+description = "Path-dependent volatility on Nifty and Bank Nifty, and whether the India VIX residual is information or premium"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Shivank Arya" }]
 requires-python = "==3.11.*"
 dependencies = [
     "numpy",

@@ -1,0 +1,41 @@
+% Stage 1: does the model forecast Indian volatility?
+\section{Stage 1: does the model forecast Indian volatility?}
+\label{sec:stage1}
+
+\textbf{Yes. For realized volatility it ranks first among the models from past
+returns, but its lead over HAR is small and not significant.}
+Table~\ref{tab:stage1} gives the out-of-sample $R^2$ for all seven targets over
+1,880 test days.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Out-of-sample $R^2$, January 2019 to July 2026, monthly walk-forward
+    refits. Best in each row in bold. The last column is the Diebold--Mariano
+    $p$-value of PDV against HAR on squared error.}
+  \label{tab:stage1}
+  \tabfile{tab_stage1}
+\end{table}
+
+\paragraph{India VIX.} Using only past Nifty returns, the model explains 81\% of
+India VIX's variation out of sample, close to the 86\% we found for the US. It beats
+HAR (0.754) and GARCH (0.736); against GARCH the gain is significant ($p=0.03$),
+against HAR it is not ($p=0.09$). ``Same as yesterday'' does better still (0.971)
+because it sees yesterday's VIX. So India VIX, like the US VIX, is mostly a function
+of the path of past returns. The 19\% it leaves unexplained is the residual studied
+in Stage~3.
+
+\paragraph{Realized volatility.} PDV has a higher $R^2$ than HAR and GARCH on all
+six targets, and it is best overall on five; the exception is Bank Nifty over 5
+days, where ``same as yesterday'' leads. Its lead over GARCH is significant on
+squared error for four of the six. Its lead over HAR is small and significant
+nowhere. HAR uses the same kind of information, recent squared moves at a few
+horizons, so a close race is what one should expect.
+
+\paragraph{What went against the model.} On QLIKE, which counts calm periods as much
+as stormy ones, HAR or GARCH beats PDV on five of the six realized targets, though
+never significantly. Without the COVID crash (20 February to 30 June 2020) every
+$R^2$ falls (India VIX to 0.603) and HAR moves ahead of PDV at 21 days. Without the
+overnight move in the target, HAR is ahead on five of the six realized targets. Two
+checks held: training India VIX from July 2010 gives 0.820, and testing from 2015
+gives 0.806, with PDV then beating both HAR and GARCH at $p<0.005$.

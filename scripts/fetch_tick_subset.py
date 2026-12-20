@@ -1,12 +1,12 @@
-"""One-off data step (not part of the analysis): pull only the needed files from the senior's tick folder.
+"""One-off data step (not part of the analysis): pull only the needed files from a private tick-data folder.
 
 uv run python scripts/fetch_tick_subset.py
 
-Folder 3 of the senior's Drive (`3_FnO_Tick_Data_Jan2025-Jul2026`, about 22 GB) holds one zip per month; each
+The folder (`3_FnO_Tick_Data_Jan2025-Jul2026`, about 22 GB, shared privately) holds one zip per month; each
 holds one stored (uncompressed) zip per day; each day holds one CSV per Nifty contract. Because the day zips are
 stored, a single contract file can be read with HTTP range requests without downloading the rest.
 
-Approved by the user on 10 Dec 2026. Rules: docs/stage4_monthly_rules.md. Output, all in data/raw (never
+Run once on 10 Dec 2026. Rules: docs/stage4_monthly_rules.md. Output, all in data/raw (never
 committed): `3_FnO_Tick_subset/listing.json` (every day's file list), `3_FnO_Tick_subset/<day>.zip` (the selected
 contract files, unchanged), `3_FnO_Tick_subset/manifest.csv`. The analysis reads these files and never downloads.
 
@@ -35,18 +35,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from pdv_india import config, expiry  # noqa: E402
 
 OUT = config.RAW / "3_FnO_Tick_subset"
-MONTHS = {  # Drive file ids of the monthly zips in folder 3
-    "2025-01": "REMOVED-ID", "2025-02": "REMOVED-ID",
-    "2025-03": "REMOVED-ID", "2025-04": "REMOVED-ID",
-    "2025-05": "REMOVED-ID", "2025-06": "REMOVED-ID",
-    "2025-07": "REMOVED-ID", "2025-08": "REMOVED-ID",
-    "2025-09": "REMOVED-ID", "2025-10": "REMOVED-ID",
-    "2025-11": "REMOVED-ID", "2025-12": "REMOVED-ID",
-    "2026-01": "REMOVED-ID", "2026-02": "REMOVED-ID",
-    "2026-03": "REMOVED-ID", "2026-04": "REMOVED-ID",
-    "2026-05": "REMOVED-ID", "2026-06": "REMOVED-ID",
-    "2026-07": "REMOVED-ID",
-}
+# File ids of the monthly zips in the private shared folder. They are kept out of the repository, in
+# data/private/tick_drive_ids.json ({"2025-01": "<id>", ...}), because the folder holds licensed data.
+IDS = ROOT / "data" / "private" / "tick_drive_ids.json"
+MONTHS = json.loads(IDS.read_text()) if IDS.exists() else {}
 URL = "https://drive.usercontent.google.com/download?id={}&export=download&confirm=t"
 OPT = re.compile(r"^NIFTY(\d{2}[A-Z]{3}\d{2})(\d+)(CE|PE)\.NFO\.csv$")
 WORKERS = 16
@@ -194,6 +186,8 @@ def select(lst, fut_close):
 
 
 def main():
+    if not MONTHS:
+        sys.exit(f"Needs the private folder's file ids in {IDS}; the data is not public.")
     OUT.mkdir(parents=True, exist_ok=True)
     lst = listing()
     print("days listed:", len(lst), flush=True)

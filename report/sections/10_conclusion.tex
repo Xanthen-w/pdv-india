@@ -1,0 +1,30 @@
+% Limitations and conclusion
+\section{Limitations and conclusion}
+\label{sec:conclusion}
+
+\paragraph{Limitations.} The trades cover only 2020 to 2026 (337 weeks and 77 months,
+with one crash), and a strategy that sells insurance can look fine for years and then
+lose heavily, so the Sharpe ranges are wide. Spreads were measured only for 2025 to
+July 2026; before that they are assumed, as are a few small charges, and the weekly
+hedge is priced at the parity forward, not a traded future. Margin is not modelled,
+so returns on capital are not reported. India VIX belongs to Nifty, so Stage~3 says
+nothing about Bank Nifty. In the weeks after July 2026, 5 days use a flat smile
+beyond the broker's price window, and a few event dates could not be confirmed.
+
+\paragraph{Conclusion.} Indian volatility is, like US volatility, mostly
+path-dependent. Past Nifty returns alone explain 81\% of India VIX's variation out of
+sample, and the PDV model ranks first among the models built from past returns for
+realized volatility, if not by a significant margin. The part of India VIX that past
+returns cannot explain is mostly information: about 0.8 of it reappears in the next
+month's movement. The fear that sellers can hope to collect is India VIX's steady
+excess over realized volatility, not its surprises, and that excess is thin. Selling
+delta-hedged weekly straddles under rules fixed in advance earned slightly less than
+nothing after Indian costs, and timing the sales by the residual made them worse, as
+the information reading predicts. A monthly straddle did better, but not by more than
+luck allows once real spreads are counted. In 16 weeks the rules had never seen, the
+weekly trade lost again.
+
+The natural next steps are to paper-trade the monthly straddle with real fills and
+margin, to extend the trading test as new weeks arrive, and to test whether the
+residual helps option \emph{buyers} or risk managers, for whom information, not
+premium, is what counts.
