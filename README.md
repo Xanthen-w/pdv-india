@@ -54,7 +54,7 @@ result, including results later corrected, is logged with its date in
 | `reports/tables/` | Result tables (CSV) written by each stage |
 | `reports/figures/` | Figures (PDF) and LaTeX tables used by the report and slides |
 | `reports/results_log.md` | Dated log of every result |
-| `docs/` | Written rules for each stage, dated before its results |
+| `docs/` | The original plan, and the written rules for each stage, dated before its results |
 | `reference/` | Event dates, cost rates and lot sizes, each with a source; checksums of the public raw files |
 | `report/`, `slides/` | LaTeX sources of the report and the Beamer slides |
 | `DATA.md` | Every data source, its period and how it is cleaned |

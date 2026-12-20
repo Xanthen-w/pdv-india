@@ -11,7 +11,7 @@ The weekly results (`docs/stage4_rules.md`, `docs/stage4_v2_rules.md`) are not c
    of India VIX). We moved to weekly only because the first data held nothing else. The senior's folder 1
    (Nifty options and futures, all expiries, 1 minute, 2020-2024) and folder 3 (tick data with bid and ask,
    Jan 2025 to 2 Jul 2026) now allow the original design. Its rules come from section 4 of
-   `docs/phase1_review.md`; this file only fills in details.
+   the 3 Dec project review (`docs/original_plan.md`); this file only fills in details.
 2. **Measured spreads.** The weekly results assumed a bid-ask spread of max(0.5 point, 1% of price), the largest
    single cost. Folder 3 has the best bid and ask, so the assumption can be checked for 2025-2026.
 
