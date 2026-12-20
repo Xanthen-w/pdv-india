@@ -265,3 +265,7 @@ Rules: `docs/stage4_after_aug_rules.md`, written before this run (the user decid
 - With the public files: ran build, us_check, stage1, stage2 and stage3, then the tests. US check test R2 0.8625 (paper 0.855), as before. The 8 tables these stages write (`stage1_scores`, `stage2_break`, `stage2_event_days`, `stage2_scores`, `stage3_daily_link`, `stage3_fair_test`, `stage3_out_of_sample`, `stage3_residual`) came out byte-identical to the committed ones; `git status` clean. Tests: 155 passed.
 - skfolio 1.15.10's bundled `sp500_index.csv.gz` has the same SHA-256 as ours, so that file can be fetched from the package.
 - Report shortened from 18 to 10 pages the same day (detail moved to the repository; no number changed, every number in the new text checked against the old one).
+
+## 20 Dec 2026: proofreading the 10-page report (correction, no new test)
+- Error found: the report's summary (since 16 Dec) said PDV's realized-volatility gains over HAR and GARCH were significant for none of the six targets. `stage1_scores.csv` shows the lead over GARCH is significant on squared error for four (Nifty 1 day p = 0.009; Bank Nifty 1 day 0.0005, 5 days 0.041, 21 days 0.043); over HAR for none. Stage 1's own text, the slides and the README already said this. Summary corrected. The 18 Dec number check missed it.
+- Wording only, no number changed: the vendor files hold the nearest weekly expiry; the weekly result sentence; the P&L split lists the four parts the figure shows; version 2's menu was fixed before any new variant ran; "lost -30.97" became "earned -30.97".

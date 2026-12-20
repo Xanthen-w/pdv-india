@@ -39,8 +39,8 @@ bootstrap.
   \tabfile{tab_stage4}
 \end{table}
 
-\paragraph{The weekly result.} Selling every week earned $-2.18$ points a week,
-$-0.020\%$ of Nifty: a Sharpe ratio of $-0.21$, with a 95\% range of $-0.81$ to
+\paragraph{The weekly result.} Selling every week earned $-2.18$ points a week
+($-0.020\%$ of Nifty), a Sharpe ratio of $-0.21$ with a 95\% range of $-0.81$ to
 $0.55$ (Table~\ref{tab:stage4}). The maximum drawdown was 10.6\% of spot. The trade
 made money in 60\% of weeks, but the worst 5\% of weeks lost 5,941 points, more than
 the other 320 weeks made (5,206). That is the classic profile of selling insurance.
@@ -50,10 +50,10 @@ earned $-10.43$ points a week (149 weeks traded), and the HAR version $-16.59$ (
 weeks). This is what Stage~3 predicts: a high residual is mostly information, so it
 marks weeks when Nifty will move more, which is bad for a seller.
 
-\paragraph{Where the money went.} Figure~\ref{fig:greek_split} splits each day's
-P\&L into delta, gamma, theta (time decay), vega (changes in implied volatility) and
-an unexplained rest, summed over the 337 weeks. Time decay earned $+35{,}988$ points,
-and gamma, the cost of Nifty actually moving, took back $-31{,}553$. After vega and
+\paragraph{Where the money went.} Figure~\ref{fig:greek_split} splits the P\&L into
+theta (time decay), gamma (the cost of Nifty actually moving), vega (changes in
+implied volatility) and an unexplained rest, summed over the 337 weeks. Time decay earned $+35{,}988$ points,
+and gamma took back $-31{,}553$. After vega and
 the rest, $+1{,}382$ points remain before costs, about 4 points a week on an average
 premium of 267. Costs took $2{,}117$ points, 1.5 times the gain, and the hedge was
 46\% of them. So the premium is there before costs, but it is thin, and Indian costs
@@ -89,8 +89,8 @@ was 3 points against the 1 assumed. With half the measured spread, the monthly r
 for 2025--26 falls from $+14.51$ to $+5.22$ points a month, while the weekly one
 barely moves. The monthly gain is smaller than Table~\ref{tab:stage4} suggests.
 
-\paragraph{Version 2.} After seeing version 1, we fixed in advance a menu of eight
-hedge and exit variants. A walk-forward choice that each week trades the variant with
+\paragraph{Version 2.} After seeing version 1, and before running any new variant,
+we fixed a menu of eight hedge and exit variants. A walk-forward choice that each week trades the variant with
 the best average over the previous two years earned $+7.48$ points a week from 2022,
 against $-1.15$ for version 1 on the same weeks. The difference is not significant
 ($p=0.30$), and the choice was ``no hedge'' in 203 of 233 weeks. On 10 December we
@@ -98,7 +98,7 @@ decided to add no more variants.
 
 \paragraph{The 16 weeks the rules never saw.} The last test uses option prices that
 arrived on 11 December, after every rule above was fixed: 16 weeks entered between
-19 August and 2 December 2026. Version 1 lost $-30.97$ points a week ($t=-0.85$) and
+19 August and 2 December 2026. Version 1 earned $-30.97$ points a week ($t=-0.85$) and
 holding to expiry $-11.85$ ($t=-0.31$), as implied volatility rose from about 9\% to
 15--18\% and October and November had large moves. Sixteen weeks cannot reject a
 small edge or none, but they give no support to one: the hold-to-expiry gain seen in
