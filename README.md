@@ -44,6 +44,9 @@ result, including results later corrected, is logged with its date in
 
 ## Layout
 
+Every file, and every short name used in file names, is explained in
+[`docs/file_guide.md`](docs/file_guide.md).
+
 | Folder | Contents |
 |---|---|
 | `src/pdv_india/` | All analysis code: data readers, model, benchmarks, walk-forward, stages 1 to 4, robustness |
@@ -54,7 +57,7 @@ result, including results later corrected, is logged with its date in
 | `reports/tables/` | Result tables (CSV) written by each stage |
 | `reports/figures/` | Figures (PDF) and LaTeX tables used by the report and slides |
 | `reports/results_log.md` | Dated log of every result |
-| `docs/` | The original plan, and the written rules for each stage, dated before its results |
+| `docs/` | The original plan, the written rules for each stage (dated before its results), and the file guide |
 | `reference/` | Event dates, cost rates and lot sizes, each with a source; checksums of the public raw files |
 | `report/`, `slides/` | LaTeX sources of the report and the Beamer slides |
 | `DATA.md` | Every data source, its period and how it is cleaned |
